@@ -26,8 +26,5 @@ class NavigationItem {
   final NavigationDestination destination;
   final Widget screen;
 
-  const NavigationItem({
-    required this.destination,
-    required this.screen,
-  });
+  const NavigationItem({required this.destination, required this.screen});
 }

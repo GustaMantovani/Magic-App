@@ -6,10 +6,8 @@ part 'deck_card.g.dart';
 
 @freezed
 sealed class DeckCard with _$DeckCard {
-  const factory DeckCard({
-    required Card card,
-    required int quantity,
-  }) = _DeckCard;
+  const factory DeckCard({required Card card, required int quantity}) =
+      _DeckCard;
 
   factory DeckCard.fromJson(Map<String, dynamic> json) =>
       _$DeckCardFromJson(json);

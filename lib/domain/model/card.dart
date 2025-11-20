@@ -1,5 +1,3 @@
-import 'package:scryfall_api/scryfall_api.dart';
-
 class Card {
   final String id;
   final String name;
@@ -24,22 +22,6 @@ class Card {
     this.rarity,
     this.imageUrl,
   });
-
-  factory Card.fromMtg(MtgCard mtg) {
-    return Card(
-      id: mtg.id,
-      name: mtg.name,
-      typeLine: mtg.typeLine,
-      types: mtg.typeLine.split(' '),
-      colors:
-          mtg.colors?.map((c) => c.toString().split('.').last).toList() ?? [],
-      manaCost: mtg.manaCost,
-      oracleText: mtg.oracleText,
-      imageUrl: mtg.imageUris?.normal.toString(),
-      setCode: mtg.set,
-      rarity: mtg.rarity.toString().split('.').last,
-    );
-  }
 
   @override
   String toString() => 'Card(id: $id, name: $name)';

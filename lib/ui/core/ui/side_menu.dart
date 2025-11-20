@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:magic/ui/help/ui/help_screen.dart';
 import 'package:magic/ui/user_edit/ui/user_edit_screen.dart';
-import 'package:magic/utils/stack_navigator_utils.dart';
+import 'package:magic/core/stack_navigator_utils.dart';
 
 class SideMenu extends StatelessWidget {
   const SideMenu({super.key});

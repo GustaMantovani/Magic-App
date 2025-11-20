@@ -1,14 +1,11 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
 import 'card.dart';
 
-part 'deck_card.freezed.dart';
-part 'deck_card.g.dart';
+class DeckCard {
+  final Card card;
+  final int quantity;
 
-@freezed
-sealed class DeckCard with _$DeckCard {
-  const factory DeckCard({required Card card, required int quantity}) =
-      _DeckCard;
+  const DeckCard({required this.card, required this.quantity});
 
-  factory DeckCard.fromJson(Map<String, dynamic> json) =>
-      _$DeckCardFromJson(json);
+  @override
+  String toString() => 'DeckCard(card: ${card.name}, quantity: $quantity)';
 }

@@ -1,32 +1,36 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:scryfall_api/scryfall_api.dart';
 
-part 'card.freezed.dart';
-part 'card.g.dart';
+class Card {
+  final String id;
+  final String name;
+  final String? manaCost;
+  final String typeLine;
+  final String? oracleText;
+  final List<String> types;
+  final List<String> colors;
+  final String? setCode;
+  final String? rarity;
+  final String? imageUrl;
 
-@freezed
-sealed class Card with _$Card {
-  const factory Card({
-    required String id,
-    required String name,
-    String? manaCost,
-    required String typeLine,
-    String? oracleText,
-    required List<String> types,
-    required List<String> colors,
-    String? setCode,
-    String? rarity,
-    String? imageUrl,
-  }) = _Card;
-
-  factory Card.fromJson(Map<String, dynamic> json) => _$CardFromJson(json);
+  const Card({
+    required this.id,
+    required this.name,
+    this.manaCost,
+    required this.typeLine,
+    this.oracleText,
+    required this.types,
+    required this.colors,
+    this.setCode,
+    this.rarity,
+    this.imageUrl,
+  });
 
   factory Card.fromMtg(MtgCard mtg) {
     return Card(
       id: mtg.id,
       name: mtg.name,
       typeLine: mtg.typeLine,
-      types: mtg.typeLine.split(' '), // simplification
+      types: mtg.typeLine.split(' '),
       colors:
           mtg.colors?.map((c) => c.toString().split('.').last).toList() ?? [],
       manaCost: mtg.manaCost,
@@ -36,4 +40,7 @@ sealed class Card with _$Card {
       rarity: mtg.rarity.toString().split('.').last,
     );
   }
+
+  @override
+  String toString() => 'Card(id: $id, name: $name)';
 }

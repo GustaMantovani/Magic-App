@@ -1,15 +1,11 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+class User {
+  final String id;
+  final String email;
+  final String? displayName;
 
-part 'user.freezed.dart';
-part 'user.g.dart';
+  const User({required this.id, required this.email, this.displayName});
 
-@freezed
-sealed class User with _$User {
-  const factory User({
-    required String id,
-    required String email,
-    String? displayName,
-  }) = _User;
-
-  factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
+  @override
+  String toString() =>
+      'User(id: $id, email: $email, displayName: $displayName)';
 }

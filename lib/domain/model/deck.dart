@@ -1,17 +1,18 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:magic/domain/model/deck_card.dart';
 
-part 'deck.freezed.dart';
-part 'deck.g.dart';
+class Deck {
+  final String id;
+  final String userId;
+  final String name;
+  final List<DeckCard> cards;
 
-@freezed
-sealed class Deck with _$Deck {
-  const factory Deck({
-    required String id,
-    required String userId,
-    required String name,
-    required List<DeckCard> cards,
-  }) = _Deck;
+  const Deck({
+    required this.id,
+    required this.userId,
+    required this.name,
+    required this.cards,
+  });
 
-  factory Deck.fromJson(Map<String, dynamic> json) => _$DeckFromJson(json);
+  @override
+  String toString() => 'Deck(id: $id, name: $name, cards: ${cards.length})';
 }

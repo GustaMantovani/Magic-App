@@ -1,0 +1,47 @@
+import 'package:flutter/material.dart';
+import 'package:magic/ui/help/ui/help_screen.dart';
+import 'package:magic/ui/user_edit/ui/user_edit_screen.dart';
+import 'package:magic/utils/stack_navigator_utils.dart';
+
+class SideMenu extends StatelessWidget {
+  const SideMenu({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Drawer(
+      child: ListView(
+        padding: EdgeInsets.zero,
+        children: [
+          DrawerHeader(
+            decoration: BoxDecoration(),
+            child: Text('Drawer Header'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.edit),
+            title: const Text("Edit User Data"),
+            subtitle: const Text("name, login, password ..."),
+            trailing: const Icon(Icons.arrow_forward),
+            onTap: () async {
+              // Close side menu
+              pop(context);
+
+              push(context, const UserEditScreen());
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.help),
+            title: const Text("Help"),
+            subtitle: const Text("how to use"),
+            trailing: const Icon(Icons.arrow_forward),
+            onTap: () {
+              // Close side menu
+              pop(context);
+
+              push(context, const HelpScreen());
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -23,7 +23,7 @@ class CardRemoteRepository implements CardRepository {
 
       response.dataOrNull!.name;
 
-      cards.add(Card(name: apiCard!.name));
+      cards.add(Card.fromMtg(apiCard!));
     }
 
     return Success(cards);

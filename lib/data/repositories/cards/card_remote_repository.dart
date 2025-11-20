@@ -2,6 +2,7 @@ import 'package:magic/core/result.dart';
 import 'package:magic/data/repositories/cards/card_repository.dart';
 import 'package:magic/data/services/scryfall_api_service.dart';
 import 'package:magic/domain/model/card.dart';
+import 'package:scryfall_api/scryfall_api.dart';
 
 class CardRemoteRepository implements CardRepository {
   final ScryfallApiService _scryfall_api_service;
@@ -15,17 +16,15 @@ class CardRemoteRepository implements CardRepository {
     for (int count = 0; count < n; count++) {
       final response = await _scryfall_api_service.getRandomCard();
 
-      if (response.isFailure) {
-        return Failure(response.errorOrNull!);
+      if (response is Error<MtgCard>) {
+        return Result.error(response.error);
       }
 
-      final apiCard = response.dataOrNull;
+      final apiCard = (response as Ok<MtgCard>).value;
 
-      response.dataOrNull!.name;
-
-      cards.add(Card.fromMtg(apiCard!));
+      cards.add(Card.fromMtg(apiCard));
     }
 
-    return Success(cards);
+    return Result.ok(cards);
   }
 }

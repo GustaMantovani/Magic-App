@@ -22,10 +22,10 @@ class CardsViewModel extends ChangeNotifier {
     final result = await _cardRepository.getNRandomCards(10);
 
     switch (result) {
-      case Success<List<Card>> success:
-        cards = success.data;
-      case Failure<List<Card>> error:
-        errorMessage = error.message;
+      case Ok<List<Card>> success:
+        cards = success.value;
+      case Error<List<Card>> error:
+        errorMessage = error.error.toString();
     }
 
     isLoading = false;

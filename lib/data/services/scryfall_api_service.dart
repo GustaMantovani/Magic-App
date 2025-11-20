@@ -10,9 +10,9 @@ class ScryfallApiService {
     try {
       final response = await _apiService.getRandomCard();
       print(response.name);
-      return Success(response);
+      return Result.ok(response);
     } catch (e) {
-      return Failure(e.toString());
+      return Result.error(Exception(e.toString()));
     }
   }
 }

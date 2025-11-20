@@ -1,34 +1,40 @@
-/// Utility class that simplifies handling errors.
-///
-/// Return a [Result] from a function to indicate success or failure.
-///
-/// A [Result] is either an [Ok] with a value of type [T]
-/// or an [Error] with an [Exception].
-///
-/// Use [Result.ok] to create a successful result with a value of type [T].
-/// Use [Result.error] to create an error result with an [Exception].
 sealed class Result<T> {
   const Result();
-
-  /// Creates an instance of Result containing a value
-  factory Result.ok(T value) => Ok(value);
-
-  /// Create an instance of Result containing an error
-  factory Result.error(Exception error) => Error(error);
 }
 
-/// Subclass of Result for values
-final class Ok<T> extends Result<T> {
-  const Ok(this.value);
+class Success<T> extends Result<T> {
+  final T data;
 
-  /// Returned value in result
-  final T value;
+  const Success(this.data);
 }
 
-/// Subclass of Result for errors
-final class Error<T> extends Result<T> {
-  const Error(this.error);
+class Failure<T> extends Result<T> {
+  final String message;
+  final Exception? exception;
 
-  /// Returned error in result
-  final Exception error;
+  const Failure(this.message, [this.exception]);
+}
+
+extension ResultExtensions<T> on Result<T> {
+  bool get isSuccess => this is Success<T>;
+
+  bool get isFailure => this is Failure<T>;
+
+  T? get dataOrNull => isSuccess ? (this as Success<T>).data : null;
+
+  String? get errorOrNull => isFailure ? (this as Failure<T>).message : null;
+
+  Result<R> map<R>(R Function(T data) mapper) {
+    return switch (this) {
+      Success<T> success => Success(mapper(success.data)),
+      Failure<T> failure => Failure(failure.message, failure.exception),
+    };
+  }
+
+  Result<R> flatMap<R>(Result<R> Function(T data) mapper) {
+    return switch (this) {
+      Success<T> success => mapper(success.data),
+      Failure<T> failure => Failure(failure.message, failure.exception),
+    };
+  }
 }

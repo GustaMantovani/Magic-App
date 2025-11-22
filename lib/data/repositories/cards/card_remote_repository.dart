@@ -28,4 +28,28 @@ class CardRemoteRepository implements CardRepository {
 
     return Result.ok(cards);
   }
+
+  @override
+  Future<Result<Card>> getCardByName(String cardName) async {
+    final response = await _scryfallApiService.getCardByName(cardName);
+
+    if (response is Error<MtgCard>) {
+      return Result.error(response.error);
+    }
+
+    final apiCard = (response as Ok<MtgCard>).value;
+    return Result.ok(fromMtgToCard(apiCard));
+  }
+
+  @override
+  Future<Result<Card>> getCardById(String cardId) async {
+    final response = await _scryfallApiService.getCardById(cardId);
+
+    if (response is Error<MtgCard>) {
+      return Result.error(response.error);
+    }
+
+    final apiCard = (response as Ok<MtgCard>).value;
+    return Result.ok(fromMtgToCard(apiCard));
+  }
 }

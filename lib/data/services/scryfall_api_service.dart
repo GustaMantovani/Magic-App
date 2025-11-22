@@ -10,8 +10,32 @@ class ScryfallApiService {
     try {
       final response = await _apiService.getRandomCard();
       return Result.ok(response);
+    } on ScryfallException catch (e) {
+      return Result.error(Exception('Scryfall API error: ${e.details}'));
     } catch (e) {
-      return Result.error(Exception(e.toString()));
+      return Result.error(Exception('Unexpected error: ${e.toString()}'));
+    }
+  }
+
+  Future<Result<MtgCard>> getCardByName(String cardName) async {
+    try {
+      final response = await _apiService.getCardByName(cardName);
+      return Result.ok(response);
+    } on ScryfallException catch (e) {
+      return Result.error(Exception('Scryfall API error: ${e.details}'));
+    } catch (e) {
+      return Result.error(Exception('Unexpected error: ${e.toString()}'));
+    }
+  }
+
+  Future<Result<MtgCard>> getCardById(String cardId) async {
+    try {
+      final response = await _apiService.getCardById(cardId);
+      return Result.ok(response);
+    } on ScryfallException catch (e) {
+      return Result.error(Exception('Scryfall API error: ${e.details}'));
+    } catch (e) {
+      return Result.error(Exception('Unexpected error: ${e.toString()}'));
     }
   }
 }

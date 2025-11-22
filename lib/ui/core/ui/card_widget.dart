@@ -13,7 +13,7 @@ class MagicCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       elevation: 8,
-      shadowColor: AppTheme.magicColor.withOpacity(0.3),
+      shadowColor: AppTheme.magicColor.withValues(alpha: 0.3),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: InkWell(
         onTap: onTap,
@@ -28,11 +28,11 @@ class MagicCardWidget extends StatelessWidget {
               end: Alignment.bottomRight,
               colors: [
                 Theme.of(context).colorScheme.surface,
-                Theme.of(context).colorScheme.surface.withOpacity(0.9),
+                Theme.of(context).colorScheme.surface.withValues(alpha: 0.9),
               ],
             ),
             border: Border.all(
-              color: AppTheme.magicColor.withOpacity(0.2),
+              color: AppTheme.magicColor.withValues(alpha: 0.2),
               width: 1,
             ),
           ),
@@ -81,9 +81,9 @@ class MagicCardWidget extends StatelessWidget {
                       Text(
                         card.name,
                         style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: AppTheme.magicColor,
-                        ),
+                              fontWeight: FontWeight.bold,
+                              color: AppTheme.magicColor,
+                            ),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -98,12 +98,14 @@ class MagicCardWidget extends StatelessWidget {
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
-                            color: AppTheme.magicColor.withOpacity(0.1),
+                            color: AppTheme.magicColor.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
                             card.manaCost!,
-                            style: Theme.of(context).textTheme.labelSmall
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelSmall
                                 ?.copyWith(
                                   color: AppTheme.magicColor,
                                   fontWeight: FontWeight.w500,
@@ -117,8 +119,10 @@ class MagicCardWidget extends StatelessWidget {
                       Text(
                         card.typeLine,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant,
+                            ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -154,12 +158,15 @@ class MagicCardWidget extends StatelessWidget {
                                 vertical: 1,
                               ),
                               decoration: BoxDecoration(
-                                color: getCardRarityColor().withOpacity(0.2),
+                                color:
+                                    getCardRarityColor().withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(3),
                               ),
                               child: Text(
                                 card.rarity![0].toUpperCase(),
-                                style: Theme.of(context).textTheme.labelSmall
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .labelSmall
                                     ?.copyWith(
                                       color: getCardRarityColor(),
                                       fontSize: 10,
@@ -187,7 +194,7 @@ class MagicCardWidget extends StatelessWidget {
         child: Icon(
           Icons.auto_awesome,
           size: 32,
-          color: AppTheme.magicColor.withOpacity(0.5),
+          color: AppTheme.magicColor.withValues(alpha: 0.5),
         ),
       ),
     );

@@ -21,10 +21,10 @@ Future push(BuildContext context, Widget page, {bool replace = false}) {
   );
 }
 
-void pop(BuildContext context, {String? mensagem}) {
-  if (mensagem == null) {
+void pop(BuildContext context, {String? message}) {
+  if (message == null) {
     Navigator.of(context).pop();
   } else {
-    Navigator.pop(context, mensagem);
+    Navigator.pop(context, message);
   }
 }

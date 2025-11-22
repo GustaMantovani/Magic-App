@@ -63,7 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
         child: SafeArea(child: _navigationItems[_currentIndex].screen),
       ),
       appBar: AppBar(),
-      drawer: const SideMenu(),
+      drawer: SideMenu(),
       bottomNavigationBar: Navbar(
         items: _navigationItems,
         currentIndex: _currentIndex,

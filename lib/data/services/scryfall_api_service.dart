@@ -9,7 +9,6 @@ class ScryfallApiService {
   Future<Result<MtgCard>> getRandomCard() async {
     try {
       final response = await _apiService.getRandomCard();
-      print(response.name);
       return Result.ok(response);
     } catch (e) {
       return Result.error(Exception(e.toString()));

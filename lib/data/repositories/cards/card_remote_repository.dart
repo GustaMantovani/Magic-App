@@ -6,16 +6,16 @@ import 'package:magic/utils/card.dart';
 import 'package:scryfall_api/scryfall_api.dart';
 
 class CardRemoteRepository implements CardRepository {
-  final ScryfallApiService _scryfall_api_service;
+  final ScryfallApiService _scryfallApiService;
 
-  CardRemoteRepository(this._scryfall_api_service);
+  CardRemoteRepository(this._scryfallApiService);
 
   @override
   Future<Result<List<Card>>> getNRandomCards(int n) async {
     final List<Card> cards = List.of([]);
 
     for (int count = 0; count < n; count++) {
-      final response = await _scryfall_api_service.getRandomCard();
+      final response = await _scryfallApiService.getRandomCard();
 
       if (response is Error<MtgCard>) {
         return Result.error(response.error);

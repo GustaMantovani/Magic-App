@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "944697714926",
+    "project_id": "magic-app-5b86b",
+    "storage_bucket": "magic-app-5b86b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:944697714926:android:031ab57c6207a959e7ebff",
+        "android_client_info": {
+          "package_name": "com.example.magic"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC9lu0e7mUPLA15qf_FoTlsO6kY8ychgF0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

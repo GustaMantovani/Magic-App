@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:magic/ui/card_details/ui/card_details.dart';
+import 'package:magic/ui/card_details/widgets/card_details.dart';
 import 'package:magic/ui/cards/view_model/cards_view_model.dart';
 import 'package:magic/ui/core/ui/card_widget.dart';
 import 'package:magic/utils/stack_navigator.dart';

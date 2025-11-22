@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:magic/ui/help/ui/help_screen.dart';
-import 'package:magic/ui/user_edit/ui/user_edit_screen.dart';
+import 'package:magic/ui/help/widgets/help_screen.dart';
+import 'package:magic/ui/user_edit/widgets/user_edit_screen.dart';
 import 'package:magic/utils/stack_navigator.dart';
 
 class SideMenu extends StatelessWidget {

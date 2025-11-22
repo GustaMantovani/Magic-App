@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:magic/ui/cards/ui/cards_screen.dart';
+import 'package:magic/ui/cards/widgets/cards_screen.dart';
 import 'package:magic/ui/cards/view_model/cards_view_model.dart';
 import 'package:magic/ui/core/ui/navbar.dart';
 import 'package:magic/ui/core/ui/side_menu.dart';
-import 'package:magic/ui/decks/ui/decks_screen.dart';
+import 'package:magic/ui/decks/widgets/decks_screen.dart';
 import 'package:provider/provider.dart';
 
 class HomeScreen extends StatefulWidget {

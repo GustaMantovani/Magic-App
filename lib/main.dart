@@ -4,7 +4,7 @@ import 'package:magic/data/repositories/cards/card_repository.dart';
 import 'package:magic/data/services/scryfall_api_service.dart';
 import 'package:magic/ui/cards/view_model/cards_view_model.dart';
 import 'package:magic/ui/core/themes/app_theme.dart';
-import 'package:magic/ui/home/ui/home_screen.dart';
+import 'package:magic/ui/home/widgets/home_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:scryfall_api/scryfall_api.dart' as scryfall;
 

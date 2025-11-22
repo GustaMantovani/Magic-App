@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart' hide Card;
-import 'package:magic/core/result.dart';
+import 'package:magic/utils/result.dart';
 import 'package:magic/data/repositories/cards/card_repository.dart';
 import 'package:magic/domain/model/card.dart';
 

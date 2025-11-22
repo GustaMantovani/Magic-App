@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:magic/domain/model/card.dart' as magic;
 import 'package:magic/ui/core/themes/app_theme.dart';
+import 'package:magic/utils/card.dart';
 
 class MagicCardWidget extends StatelessWidget {
   final magic.Card card;
@@ -192,53 +193,11 @@ class MagicCardWidget extends StatelessWidget {
     );
   }
 
-  static Color getColorForMana(String colorName) {
-    switch (colorName.toLowerCase()) {
-      case 'white':
-      case 'w':
-        return Colors.white;
-      case 'blue':
-      case 'u':
-        return Colors.blue;
-      case 'black':
-      case 'b':
-        return Colors.black87;
-      case 'red':
-      case 'r':
-        return Colors.red;
-      case 'green':
-      case 'g':
-        return Colors.green;
-      default:
-        return Colors.grey;
-    }
-  }
-
   List<Color> getCardColors() {
-    return card.colors
-        .map((color) => MagicCardWidget.getColorForMana(color))
-        .toList();
-  }
-
-  static Color getRarityColor(String rarity) {
-    switch (rarity.toLowerCase()) {
-      case 'common':
-        return Colors.grey;
-      case 'uncommon':
-        return Colors.green;
-      case 'rare':
-        return Colors.amber;
-      case 'mythic':
-      case 'mythic_rare':
-        return Colors.deepOrange;
-      default:
-        return Colors.grey;
-    }
+    return MagicCardUtils.getColorsFromCard(card);
   }
 
   Color getCardRarityColor() {
-    return card.rarity != null
-        ? MagicCardWidget.getRarityColor(card.rarity!)
-        : Colors.grey;
+    return MagicCardUtils.getRarityColorFromCard(card);
   }
 }

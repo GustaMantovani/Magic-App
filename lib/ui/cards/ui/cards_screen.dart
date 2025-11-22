@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:magic/ui/card_details/ui/card_details.dart';
 import 'package:magic/ui/cards/view_model/cards_view_model.dart';
 import 'package:magic/ui/core/ui/card_widget.dart';
+import 'package:magic/utils/stack_navigator.dart';
 import 'package:provider/provider.dart';
 
 class CardsScreen extends StatefulWidget {
@@ -72,13 +74,7 @@ class _CardsScreenState extends State<CardsScreen> {
               return MagicCardWidget(
                 card: card,
                 onTap: () {
-                  // TODO: Navigate to card detail screen
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Tapped on ${card.name}'),
-                      duration: const Duration(seconds: 1),
-                    ),
-                  );
+                  push(context, CardDetailsScreen(card: card));
                 },
               );
             },

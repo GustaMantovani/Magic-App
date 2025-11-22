@@ -1,4 +1,4 @@
-import 'package:magic/core/result.dart';
+import 'package:magic/utils/result.dart';
 import 'package:scryfall_api/scryfall_api.dart';
 
 class ScryfallApiService {

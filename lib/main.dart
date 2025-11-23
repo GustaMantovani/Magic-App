@@ -13,6 +13,7 @@ import 'package:magic/ui/authentication/view_model/auth_view_model.dart';
 import 'package:magic/ui/opening/widgets/open_screen.dart';
 import 'package:magic/ui/opening/view_model/open_view_model.dart';
 import 'package:magic/ui/core/view_model/drawer_view_model.dart';
+import 'package:magic/utils/navigation_service.dart';
 import 'package:provider/provider.dart';
 import 'package:scryfall_api/scryfall_api.dart' as scryfall;
 
@@ -55,11 +56,13 @@ void main() async {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final navigatorKey = NavigationService.navigatorKey;
+  MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      navigatorKey: navigatorKey,
       title: 'Magic App',
       theme: ThemeData(
         useMaterial3: true,

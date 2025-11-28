@@ -74,7 +74,7 @@ class _CardsScreenState extends State<CardsScreen> {
               return MagicCardWidget(
                 card: card,
                 onTap: () {
-                  push(context, CardDetailsScreen(card: card));
+                  push(CardDetailsScreen(card: card));
                 },
               );
             },

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'navigation_service.dart';
 
-Future push(BuildContext context, Widget page, {bool replace = false}) {
+Future push(Widget page, {bool replace = false}) {
   if (replace) {
-    return Navigator.pushReplacement(
-      context,
+    return NavigationService.navigatorKey.currentState!.pushReplacement(
       MaterialPageRoute(
         builder: (BuildContext context) {
           return page;
@@ -11,8 +11,7 @@ Future push(BuildContext context, Widget page, {bool replace = false}) {
       ),
     );
   }
-  return Navigator.push(
-    context,
+  return NavigationService.navigatorKey.currentState!.push(
     MaterialPageRoute(
       builder: (BuildContext context) {
         return page;
@@ -21,10 +20,21 @@ Future push(BuildContext context, Widget page, {bool replace = false}) {
   );
 }
 
-void pop(BuildContext context, {String? message}) {
+Future pushAndRemoveUntil(Widget page) {
+  return NavigationService.navigatorKey.currentState!.pushAndRemoveUntil(
+    MaterialPageRoute(
+      builder: (BuildContext context) {
+        return page;
+      },
+    ),
+    (route) => false, // Remove all previous routes
+  );
+}
+
+void pop({String? message}) {
   if (message == null) {
-    Navigator.of(context).pop();
+    NavigationService.navigatorKey.currentState!.pop();
   } else {
-    Navigator.pop(context, message);
+    NavigationService.navigatorKey.currentState!.pop(message);
   }
 }

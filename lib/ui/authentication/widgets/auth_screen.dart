@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:magic/ui/authentication/view_model/auth_view_model.dart';
 import 'package:magic/ui/core/themes/app_theme.dart';
+import 'package:magic/ui/core/ui/magic_dialog.dart';
 import 'package:provider/provider.dart';
 
 class AuthScreen extends StatefulWidget {
@@ -43,23 +44,14 @@ class _AuthScreenState extends State<AuthScreen> {
       _isDialogShowing = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (context.mounted) {
-          showDialog(
+          MagicDialog.showError(
             context: context,
-            builder: (context) {
-              return AlertDialog(
-                title: Text(_viewModel.errorMessage),
-                actions: [
-                  TextButton(
-                    onPressed: () {
-                      _viewModel.clearError();
-                      Navigator.of(context).pop();
-                    },
-                    child: const Text("OK"),
-                  ),
-                ],
-              );
-            },
-          ).then((_) => _isDialogShowing = false);
+            title: 'Authentication Error',
+            message: _viewModel.errorMessage,
+          ).then((_) {
+            _viewModel.clearError();
+            _isDialogShowing = false;
+          });
         }
       });
     }

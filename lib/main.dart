@@ -80,29 +80,31 @@ class MyApp extends StatelessWidget {
           brightness: Brightness.dark,
         ),
       ),
-      home: StreamBuilder<User?>(
-        stream: context.read<AuthRepository>().authStateChanges(),
-        builder: (BuildContext context, AsyncSnapshot<User?> snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Scaffold(
-              body: Center(child: CircularProgressIndicator()),
-            );
-          }
-
-          if (snapshot.hasError) {
-            return ErrorScreen(
-              title: 'Authentication Error',
-              message: snapshot.error.toString(),
-            );
-          }
-
-          if (snapshot.hasData) {
-            return const HomeScreen();
-          }
-
-          return const AuthScreen();
-        },
-      ),
+      home: _authHandler(context),
     );
   }
+}
+
+Widget _authHandler(BuildContext context) {
+  return StreamBuilder<User?>(
+    stream: context.read<AuthRepository>().authStateChanges(),
+    builder: (BuildContext context, AsyncSnapshot<User?> snapshot) {
+      if (snapshot.connectionState == ConnectionState.waiting) {
+        return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      }
+
+      if (snapshot.hasError) {
+        return ErrorScreen(
+          title: 'Authentication Error',
+          message: snapshot.error.toString(),
+        );
+      }
+
+      if (snapshot.hasData) {
+        return const HomeScreen();
+      }
+
+      return const AuthScreen();
+    },
+  );
 }

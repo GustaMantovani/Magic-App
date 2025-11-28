@@ -22,7 +22,4 @@ class Card {
     this.rarity,
     this.imageUrl,
   });
-
-  @override
-  String toString() => 'Card(id: $id, name: $name)';
 }

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:magic/data/services/firestores_storage_service.dart';
+import 'package:magic/domain/model/user.dart';
 import 'package:magic/ui/help/widgets/help_screen.dart';
 import 'package:magic/ui/user_edit/widgets/user_edit_screen.dart';
 import 'package:magic/utils/stack_navigator.dart';
@@ -26,9 +28,9 @@ class SideMenu extends StatelessWidget {
             trailing: const Icon(Icons.arrow_forward),
             onTap: () async {
               // Close side menu
-              pop(context);
+              pop();
 
-              push(context, const UserEditScreen());
+              push(UserEditScreen());
             },
           ),
           ListTile(
@@ -38,9 +40,9 @@ class SideMenu extends StatelessWidget {
             trailing: const Icon(Icons.arrow_forward),
             onTap: () {
               // Close side menu
-              pop(context);
+              pop();
 
-              push(context, const HelpScreen());
+              push(const HelpScreen());
             },
           ),
           ListTile(
@@ -49,9 +51,25 @@ class SideMenu extends StatelessWidget {
             subtitle: const Text("Logout"),
             trailing: const Icon(Icons.arrow_forward),
             onTap: () {
-              pop(context);
+              pop();
 
               viewModel.logout();
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.exit_to_app),
+            title: const Text("Firestore"),
+            subtitle: const Text("Logout"),
+            trailing: const Icon(Icons.arrow_forward),
+            onTap: () async {
+              print("vish");
+              User user = User(
+                id: '2222',
+                email: 'teste@gmail.com',
+                password: 'senha',
+                displayName: 'Fulano',
+              );
+              await FirestoresStorageService().saveUser(user);
             },
           ),
         ],

@@ -38,4 +38,15 @@ class ScryfallApiService {
       return Result.error(Exception('Unexpected error: ${e.toString()}'));
     }
   }
+
+  Future<Result<PaginableList<MtgCard>>> searchCards(String query) async {
+    try {
+      final response = await _apiService.searchCards(query);
+      return Result.ok(response);
+    } on ScryfallException catch (e) {
+      return Result.error(Exception('Scryfall API error: ${e.details}'));
+    } catch (e) {
+      return Result.error(Exception('Unexpected error: ${e.toString()}'));
+    }
+  }
 }

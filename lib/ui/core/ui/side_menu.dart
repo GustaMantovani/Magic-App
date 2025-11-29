@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:magic/data/services/firestores_storage_service.dart';
-import 'package:magic/domain/model/user.dart';
 import 'package:magic/ui/help/widgets/help_screen.dart';
 import 'package:magic/ui/user_edit/widgets/user_edit_screen.dart';
 import 'package:magic/utils/stack_navigator.dart';
@@ -61,8 +59,7 @@ class SideMenu extends StatelessWidget {
             title: const Text("Firestore"),
             subtitle: const Text("Logout"),
             trailing: const Icon(Icons.arrow_forward),
-            onTap: () async {
-            },
+            onTap: () async {},
           ),
         ],
       ),

@@ -1,34 +1,36 @@
-import 'package:flutter/material.dart' hide Card;
-import 'package:magic/utils/result.dart';
 import 'package:magic/data/repositories/cards/card_repository.dart';
 import 'package:magic/domain/model/card.dart';
+import 'package:magic/ui/core/abstract_view_model.dart';
 
-class CardsViewModel extends ChangeNotifier {
+class CardsViewModel extends ViewModel<List<Card>> {
   final CardRepository _cardRepository;
+  String _searchQuery = '';
 
-  CardsViewModel(this._cardRepository);
+  CardsViewModel(this._cardRepository) {
+    load();
+  }
 
-  List<Card> cards = [];
-  String? errorMessage;
-  bool isLoading = false;
+  List<Card> get cards => modelEntity ?? [];
+  String get searchQuery => _searchQuery;
 
-  Future<void> load() async {
-    if (isLoading) return;
+  Future<void> load({bool forcedUpdate = false}) async {
+    await repositoryLoad(
+      forcedUpdate: forcedUpdate,
+      repositoryCall: () => _cardRepository.getNRandomCards(0),
+    );
+  }
 
-    isLoading = true;
-    errorMessage = null;
-    notifyListeners();
+  Future<void> searchCards(String query) async {
+    _searchQuery = query;
 
-    final result = await _cardRepository.getNRandomCards(10);
-
-    switch (result) {
-      case Ok<List<Card>> success:
-        cards = success.value;
-      case Error<List<Card>> error:
-        errorMessage = error.error.toString();
+    if (query.isEmpty) {
+      await load(forcedUpdate: true);
+      return;
     }
 
-    isLoading = false;
-    notifyListeners();
+    await repositoryLoad(
+      forcedUpdate: true,
+      repositoryCall: () => _cardRepository.searchCards(query),
+    );
   }
 }

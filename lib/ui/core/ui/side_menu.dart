@@ -62,14 +62,6 @@ class SideMenu extends StatelessWidget {
             subtitle: const Text("Logout"),
             trailing: const Icon(Icons.arrow_forward),
             onTap: () async {
-              print("vish");
-              User user = User(
-                id: '2222',
-                email: 'teste@gmail.com',
-                password: 'senha',
-                displayName: 'Fulano',
-              );
-              await FirestoresStorageService().saveUser(user);
             },
           ),
         ],

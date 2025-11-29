@@ -52,4 +52,19 @@ class CardRemoteRepository implements CardRepository {
     final apiCard = (response as Ok<MtgCard>).value;
     return Result.ok(fromMtgToCard(apiCard));
   }
+
+  @override
+  Future<Result<List<Card>>> searchCards(String query) async {
+    final response = await _scryfallApiService.searchCards(query);
+
+    if (response is Error<PaginableList<MtgCard>>) {
+      return Result.error(response.error);
+    }
+
+    final paginableList = (response as Ok<PaginableList<MtgCard>>).value;
+    final cards = paginableList.data
+        .map((apiCard) => fromMtgToCard(apiCard))
+        .toList();
+    return Result.ok(cards);
+  }
 }

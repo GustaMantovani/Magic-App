@@ -2,6 +2,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:magic/data/repositories/cards/card_remote_repository.dart';
 import 'package:magic/data/repositories/cards/card_repository.dart';
+import 'package:magic/data/repositories/deck/deck_remote_repository.dart';
+import 'package:magic/data/repositories/deck/deck_repository.dart';
+import 'package:magic/data/services/firestores_storage_service.dart';
 import 'package:magic/data/services/scryfall_api_service.dart';
 import 'package:magic/ui/cards/view_model/cards_view_model.dart';
 import 'package:magic/ui/core/themes/app_theme.dart';
@@ -12,6 +15,8 @@ import 'package:magic/data/repositories/auth/auth_remote_repository.dart';
 import 'package:magic/data/repositories/auth/auth_repository.dart';
 import 'package:magic/ui/authentication/view_model/auth_view_model.dart';
 import 'package:magic/ui/authentication/widgets/auth_screen.dart';
+import 'package:magic/ui/deck_build/view_model/deck_build_view_model.dart';
+import 'package:magic/ui/decks/view_model/decks_view_model.dart';
 import 'package:magic/ui/home/widgets/home_screen.dart';
 import 'package:magic/ui/core/view_model/drawer_view_model.dart';
 import 'package:magic/ui/core/ui/error_screen.dart';
@@ -29,28 +34,43 @@ void main() async {
         Provider<scryfall.ScryfallApiClient>(
           create: (context) => scryfall.ScryfallApiClient(),
         ),
+        Provider<ScryfallApiService>(
+          create: (context) =>
+              ScryfallApiService(context.read<scryfall.ScryfallApiClient>()),
+        ),
+        Provider<FirestoresStorageService>(
+          create: (context) => FirestoresStorageService(),
+        ),
         Provider<AuthApiService>(create: (context) => AuthApiService()),
         Provider<AuthRepository>(
-          create: (context) => AuthRemoteRepository(context.read()),
-        ),
-        ChangeNotifierProvider<AuthViewModel>(
-          create: (context) => AuthViewModel(context.read()),
-        ),
-        ChangeNotifierProvider<DrawerViewModel>(
-          create: (context) => DrawerViewModel(context.read()),
-        ),
-        Provider<ScryfallApiService>(
-          create: (context) => ScryfallApiService(context.read()),
+          create: (context) =>
+              AuthRemoteRepository(context.read<AuthApiService>()),
         ),
         Provider<CardRepository>(
-          create: (context) => CardRemoteRepository(context.read()),
+          create: (context) =>
+              CardRemoteRepository(context.read<ScryfallApiService>()),
         ),
-        Provider<AuthApiService>(create: (context) => AuthApiService()),
-        Provider<AuthRepository>(
-          create: (context) => AuthRemoteRepository(context.read()),
+        Provider<DeckRepository>(
+          create: (context) =>
+              DeckRemoteRepository(context.read<FirestoresStorageService>()),
+        ),
+        ChangeNotifierProvider<AuthViewModel>(
+          create: (context) => AuthViewModel(context.read<AuthRepository>()),
+        ),
+        ChangeNotifierProvider<DrawerViewModel>(
+          create: (context) => DrawerViewModel(context.read<AuthRepository>()),
         ),
         ChangeNotifierProvider<CardsViewModel>(
-          create: (context) => CardsViewModel(context.read()),
+          create: (context) => CardsViewModel(context.read<CardRepository>()),
+        ),
+        ChangeNotifierProvider<DecksViewModel>(
+          create: (context) => DecksViewModel(context.read<DeckRepository>()),
+        ),
+        ChangeNotifierProvider<DeckBuildViewModel>(
+          create: (context) => DeckBuildViewModel(
+            context.read<DeckRepository>(),
+            context.read<CardRepository>(),
+          ),
         ),
       ],
       child: MyApp(),

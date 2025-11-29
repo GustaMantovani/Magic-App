@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:magic/domain/model/user.dart';
 import 'package:magic/ui/user_edit/view_model/user_edit_view_model.dart';
 import 'package:provider/provider.dart';
 

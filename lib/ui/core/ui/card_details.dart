@@ -3,10 +3,10 @@ import 'package:magic/domain/model/card.dart' as magic;
 import 'package:magic/ui/core/themes/app_theme.dart';
 import 'package:magic/utils/card.dart';
 
-class CardDetailsScreen extends StatelessWidget {
+class CardDetails extends StatelessWidget {
   final magic.Card card;
 
-  const CardDetailsScreen({super.key, required this.card});
+  const CardDetails({super.key, required this.card});
 
   @override
   Widget build(BuildContext context) {

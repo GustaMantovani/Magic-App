@@ -4,6 +4,7 @@ import 'package:magic/ui/cards/widgets/cards_screen.dart';
 import 'package:magic/ui/cards/view_model/cards_view_model.dart';
 import 'package:magic/ui/core/ui/navbar.dart';
 import 'package:magic/ui/core/ui/side_menu.dart';
+import 'package:magic/ui/decks/view_model/decks_view_model.dart';
 import 'package:magic/ui/decks/widgets/decks_screen.dart';
 import 'package:provider/provider.dart';
 
@@ -31,13 +32,13 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         screen: _HomePlaceHolder(),
       ),
-      const NavigationItem(
+      NavigationItem(
         destination: NavigationDestination(
           selectedIcon: Icon(FontAwesomeIcons.layerGroup),
           icon: Icon(FontAwesomeIcons.layerGroup),
           label: 'Decks',
         ),
-        screen: DecksScreen(),
+        screen: DecksScreen(viewModel: context.read<DecksViewModel>()),
       ),
       NavigationItem(
         destination: NavigationDestination(

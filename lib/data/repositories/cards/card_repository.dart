@@ -3,4 +3,6 @@ import 'package:magic/domain/model/card.dart';
 
 abstract class CardRepository {
   Future<Result<List<Card>>> getNRandomCards(int n);
+  Future<Result<Card>> getCardByName(String cardName);
+  Future<Result<Card>> getCardById(String cardId);
 }

@@ -11,12 +11,6 @@ class UserEditScreen extends StatefulWidget {
 }
 
 class _UserEditScreenState extends State<UserEditScreen> {
-  final user = User(
-    id: 'lkdafjsdçl',
-    email: 'email@gmail.com',
-    password: 'senha',
-    displayName: 'Fulano mocado',
-  );
   final userDisplayName = TextEditingController();
 
   bool displayNameEditable = false;
@@ -24,7 +18,7 @@ class _UserEditScreenState extends State<UserEditScreen> {
   @override
   void initState() {
     super.initState();
-    userDisplayName.text = user.displayName!;
+    // userDisplayName.text = user.displayName!;
   }
 
   @override

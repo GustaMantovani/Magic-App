@@ -98,7 +98,12 @@ class _DecksScreenState extends State<DecksScreen> {
                     // TODO: Navigate to deck view screen
                   },
                   onEdit: () {
-                    // TODO: Navigate to deck edit screen
+                    push(
+                      DeckBuildScreen(
+                        viewModel: context.read(),
+                        editingDeck: deck,
+                      ),
+                    );
                   },
                   onDelete: () => _deleteDeck(deck.id, deck.name),
                 );

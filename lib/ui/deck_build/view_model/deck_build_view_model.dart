@@ -10,8 +10,14 @@ import 'package:firebase_auth/firebase_auth.dart';
 class DeckBuildViewModel extends ChangeNotifier {
   final DeckRepository _deckRepository;
   final CardRepository _cardRepository;
+  Deck? _editingDeck;
 
-  DeckBuildViewModel(this._deckRepository, this._cardRepository) {
+  DeckBuildViewModel(
+    this._deckRepository,
+    this._cardRepository, {
+    Deck? editingDeck,
+  }) {
+    _editingDeck = editingDeck;
     _loadCards();
   }
 
@@ -49,8 +55,36 @@ class DeckBuildViewModel extends ChangeNotifier {
 
   bool get canSave => _deckName.trim().isNotEmpty;
 
+  bool isEditing() => _editingDeck != null;
+
+  void enterEditMode(Deck deck) {
+    clear();
+
+    _editingDeck = deck;
+    _deckName = _editingDeck!.name;
+
+    for (final deckCard in _editingDeck!.cards) {
+      _deckCards[deckCard.card.id] = deckCard;
+    }
+
+    notifyListeners();
+  }
+
+  void clear() {
+    _searchQuery = '';
+    _editingDeck = null;
+    _deckName = '';
+    _deckCards.clear();
+    _availableCards.clear();
+    _errorMessage = null;
+    _isLoading = false;
+  }
+
   void setDeckName(String name) {
     _deckName = name;
+
+    if (isEditing()) _editingDeck!.name = name;
+
     notifyListeners();
   }
 
@@ -149,7 +183,9 @@ class DeckBuildViewModel extends ChangeNotifier {
     }
 
     final deck = Deck(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      id: _editingDeck == null
+          ? DateTime.now().millisecondsSinceEpoch.toString()
+          : _editingDeck!.id,
       userId: user.uid,
       name: _deckName,
       cards: deckCards,
@@ -159,7 +195,8 @@ class DeckBuildViewModel extends ChangeNotifier {
 
     switch (result) {
       case Ok():
-        _deckName = '';
+        clear();
+        notifyListeners();
         return true;
       case Error error:
         _errorMessage = error.error.toString();

@@ -6,7 +6,7 @@ import 'package:magic/utils/result.dart';
 
 class DecksViewModel extends ChangeNotifier {
   final DeckRepository _deckRepository;
-  StreamSubscription<List<Deck>>? _decksSubscription;
+  StreamSubscription<List<Deck>>? decksSubscription;
 
   DecksViewModel(this._deckRepository) {
     _listenToDecks();
@@ -25,7 +25,7 @@ class DecksViewModel extends ChangeNotifier {
     _isLoading = true;
     notifyListeners();
 
-    _decksSubscription = _deckRepository.getUserDecksStream().listen(
+    decksSubscription = _deckRepository.getUserDecksStream().listen(
       (decksList) {
         _decks = decksList;
         _isLoading = false;
@@ -55,7 +55,7 @@ class DecksViewModel extends ChangeNotifier {
 
   @override
   void dispose() {
-    _decksSubscription?.cancel();
+    decksSubscription?.cancel();
     super.dispose();
   }
 }

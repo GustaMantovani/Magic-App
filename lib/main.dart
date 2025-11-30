@@ -72,6 +72,15 @@ void main() async {
             context.read<CardRepository>(),
           ),
         ),
+        ChangeNotifierProvider<DecksViewModel>(
+          create: (context) => DecksViewModel(context.read<DeckRepository>()),
+        ),
+        ChangeNotifierProvider<DeckBuildViewModel>(
+          create: (context) => DeckBuildViewModel(
+            context.read<DeckRepository>(),
+            context.read<CardRepository>(),
+          ),
+        ),
       ],
       child: MyApp(),
     ),

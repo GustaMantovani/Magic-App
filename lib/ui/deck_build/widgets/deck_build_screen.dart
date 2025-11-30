@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart' hide Card;
 import 'package:magic/domain/model/card.dart';
+import 'package:magic/domain/model/deck.dart';
 import 'package:magic/ui/core/themes/app_theme.dart';
 import 'package:magic/ui/core/ui/card_details.dart';
 import 'package:magic/ui/core/ui/magic_dialog.dart';
@@ -10,7 +11,9 @@ import 'package:provider/provider.dart';
 class DeckBuildScreen extends StatefulWidget {
   final DeckBuildViewModel viewModel;
 
-  const DeckBuildScreen({super.key, required this.viewModel});
+  DeckBuildScreen({super.key, required this.viewModel, Deck? editingDeck}) {
+    if (editingDeck != null) viewModel.enterEditMode(editingDeck);
+  }
 
   @override
   State<DeckBuildScreen> createState() => _DeckBuildScreenState();
@@ -30,6 +33,7 @@ class _DeckBuildScreenState extends State<DeckBuildScreen> {
   void dispose() {
     _searchController.dispose();
     _deckNameController.dispose();
+    if (widget.viewModel.isEditing()) widget.viewModel.clear();
     super.dispose();
   }
 
@@ -229,6 +233,10 @@ class _DeckBuildScreenState extends State<DeckBuildScreen> {
 
     if (viewModel.isLoading) {
       return const Center(child: CircularProgressIndicator());
+    }
+
+    if (viewModel.availableCards.isEmpty && viewModel.searchQuery == '') {
+      return const Center(child: Text('Search for cards'));
     }
 
     if (viewModel.availableCards.isEmpty && viewModel.searchQuery == '') {
@@ -454,7 +462,7 @@ class _DeckBuildScreenState extends State<DeckBuildScreen> {
     final success = await viewModel.saveDeck();
 
     if (!mounted) return;
-    Navigator.of(context).pop(); // Close loading dialog
+    pop(); // Close loading dialog
 
     if (success) {
       await MagicDialog.showSuccess(
@@ -463,7 +471,7 @@ class _DeckBuildScreenState extends State<DeckBuildScreen> {
         message: 'Your deck has been saved successfully.',
       );
       if (!mounted) return;
-      Navigator.of(context).pop(); // Go back
+      pop(); // Go back
     } else {
       MagicDialog.showError(
         context: context,

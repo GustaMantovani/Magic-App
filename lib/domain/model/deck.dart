@@ -3,10 +3,10 @@ import 'package:magic/domain/model/deck_card.dart';
 class Deck {
   final String id;
   final String userId;
-  final String name;
+  String name;
   final List<DeckCard> cards;
 
-  const Deck({
+  Deck({
     required this.id,
     required this.userId,
     required this.name,

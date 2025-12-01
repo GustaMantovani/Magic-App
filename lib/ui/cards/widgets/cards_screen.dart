@@ -21,6 +21,7 @@ class _CardsScreenState extends State<CardsScreen> {
   @override
   void initState() {
     super.initState();
+    _searchController.text = widget.viewModel.searchQuery;
     widget.viewModel.load();
   }
 

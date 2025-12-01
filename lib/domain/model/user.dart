@@ -30,9 +30,5 @@ class User {
     this.favorites = favorites;
   }
 
-  @override
-  String toString() =>
-      'User(id: $id, email: $email, displayName: $displayName)';
-
   Map<String, dynamic> toUserData() => {'displayName': displayName};
 }

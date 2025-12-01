@@ -115,69 +115,74 @@ class HelpScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Help & Resources'), elevation: 0),
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [AppTheme.magicColor.withOpacity(0.05), Colors.transparent],
+    return SafeArea(
+      child: Scaffold(
+        appBar: AppBar(title: const Text('Help & Resources'), elevation: 0),
+        body: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                AppTheme.magicColor.withOpacity(0.05),
+                Colors.transparent,
+              ],
+            ),
           ),
-        ),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // App header
-              _buildAppHeader(context),
-              const SizedBox(height: 32),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // App header
+                _buildAppHeader(context),
+                const SizedBox(height: 32),
 
-              // Help sections
-              Text(
-                'How to Use',
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: AppTheme.magicColor,
+                // Help sections
+                Text(
+                  'How to Use',
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.magicColor,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              ..._helpSections.map(
-                (section) => _buildHelpSection(
-                  context,
-                  section.title,
-                  section.icon,
-                  section.content,
+                const SizedBox(height: 16),
+                ..._helpSections.map(
+                  (section) => _buildHelpSection(
+                    context,
+                    section.title,
+                    section.icon,
+                    section.content,
+                  ),
                 ),
-              ),
 
-              const SizedBox(height: 32),
+                const SizedBox(height: 32),
 
-              // Useful links
-              Text(
-                'Useful Resources',
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: AppTheme.magicColor,
+                // Useful links
+                Text(
+                  'Useful Resources',
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.magicColor,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              ..._usefulLinks.map(
-                (link) => _buildLinkCard(
-                  context,
-                  link.title,
-                  link.url,
-                  link.description,
-                  link.icon,
+                const SizedBox(height: 16),
+                ..._usefulLinks.map(
+                  (link) => _buildLinkCard(
+                    context,
+                    link.title,
+                    link.url,
+                    link.description,
+                    link.icon,
+                  ),
                 ),
-              ),
 
-              const SizedBox(height: 32),
+                const SizedBox(height: 32),
 
-              // Footer
-              _buildFooter(context),
-            ],
+                // Footer
+                _buildFooter(context),
+              ],
+            ),
           ),
         ),
       ),

@@ -26,7 +26,6 @@ import 'package:magic/utils/navigation_service.dart';
 import 'package:provider/provider.dart';
 import 'package:scryfall_api/scryfall_api.dart' as scryfall;
 import 'package:magic/domain/model/user.dart' as user;
-
 import 'data/repositories/user/user_repository.dart';
 
 void main() async {

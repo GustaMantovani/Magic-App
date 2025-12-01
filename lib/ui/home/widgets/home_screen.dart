@@ -62,7 +62,10 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(child: _navigationItems[_currentIndex].screen),
+      body: SafeArea(child: IndexedStack(
+        index: _currentIndex,
+        children: _navigationItems.map((item) => item.screen).toList(),
+      )),
       appBar: AppBar(),
       drawer: const SideMenu(),
       bottomNavigationBar: Navbar(

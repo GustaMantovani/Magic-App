@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:magic/domain/model/user.dart';
+import 'package:magic/ui/core/ui/user_image.dart';
 import 'package:magic/ui/help/widgets/help_screen.dart';
 import 'package:magic/ui/user_edit/widgets/user_edit_screen.dart';
 import 'package:magic/utils/stack_navigator.dart';
@@ -15,9 +17,15 @@ class SideMenu extends StatelessWidget {
       child: ListView(
         padding: EdgeInsets.zero,
         children: [
-          const DrawerHeader(
+          DrawerHeader(
             decoration: BoxDecoration(),
-            child: Text('Drawer Header'),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(User().displayName!),
+                UserImage(imagePath: User().photoUrl, size: 100),
+              ],
+            ),
           ),
           ListTile(
             leading: const Icon(Icons.edit),
@@ -28,7 +36,7 @@ class SideMenu extends StatelessWidget {
               // Close side menu
               pop();
 
-              push(UserEditScreen());
+              push(const UserEditScreen());
             },
           ),
           ListTile(
@@ -53,13 +61,6 @@ class SideMenu extends StatelessWidget {
 
               viewModel.logout();
             },
-          ),
-          ListTile(
-            leading: const Icon(Icons.exit_to_app),
-            title: const Text("Firestore"),
-            subtitle: const Text("Logout"),
-            trailing: const Icon(Icons.arrow_forward),
-            onTap: () async {},
           ),
         ],
       ),

@@ -122,10 +122,7 @@ class HelpScreen extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [
-              AppTheme.magicColor.withOpacity(0.05),
-              Colors.transparent,
-            ],
+            colors: [AppTheme.magicColor.withOpacity(0.05), Colors.transparent],
           ),
         ),
         child: SingleChildScrollView(
@@ -136,7 +133,7 @@ class HelpScreen extends StatelessWidget {
               // App header
               _buildAppHeader(context),
               const SizedBox(height: 32),
-    
+
               // Help sections
               Text(
                 'How to Use',
@@ -154,9 +151,9 @@ class HelpScreen extends StatelessWidget {
                   section.content,
                 ),
               ),
-    
+
               const SizedBox(height: 32),
-    
+
               // Useful links
               Text(
                 'Useful Resources',
@@ -175,9 +172,9 @@ class HelpScreen extends StatelessWidget {
                   link.icon,
                 ),
               ),
-    
+
               const SizedBox(height: 32),
-    
+
               // Footer
               _buildFooter(context),
             ],

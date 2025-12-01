@@ -40,6 +40,11 @@ class DecksViewModel extends ChangeNotifier {
     );
   }
 
+  void refresh() {
+    decksSubscription?.cancel();
+    _listenToDecks();
+  }
+
   Future<bool> deleteDeck(String deckId) async {
     final result = await _deckRepository.deleteDeck(deckId);
 

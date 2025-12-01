@@ -124,6 +124,12 @@ class MyApp extends StatelessWidget {
           user.User().displayName = snapshot.data!.displayName;
           user.User().email = snapshot.data!.email!;
           user.User().photoUrl = snapshot.data!.photoURL;
+
+          // Restart deck stream after user's login
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            context.read<DecksViewModel>().refresh();
+          });
+
           return const HomeScreen();
         }
 

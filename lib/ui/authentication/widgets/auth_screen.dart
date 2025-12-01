@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:magic/ui/authentication/view_model/auth_view_model.dart';
 import 'package:magic/ui/core/themes/app_theme.dart';
 import 'package:magic/ui/core/ui/magic_dialog.dart';
+import 'package:magic/ui/core/ui/auth_text_form.dart';
 import 'package:provider/provider.dart';
 
 class AuthScreen extends StatefulWidget {
@@ -18,8 +19,9 @@ class _AuthScreenState extends State<AuthScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
+  final _nameController = TextEditingController();
 
-  int authMode = -1;
+  int authMode = -1; // -1 -> Login || 1 -> Sign up
   String reverseModeText = "Login";
   bool _isDialogShowing = false;
 
@@ -159,6 +161,22 @@ class _AuthScreenState extends State<AuthScreen> {
           key: _formKey,
           child: Column(
             children: [
+              if (authMode == 1)
+                AuthTextForm(
+                  textController: _nameController,
+                  labelText: 'Name',
+                  prefixIcon: Icon(Icons.person, color: AppTheme.magicColor),
+                  validator: (name) {
+                    if (name == null || name == "") {
+                      return 'Please enter your user name';
+                    }
+                    if (name.length < 5) {
+                      return "Name must have more than five characters";
+                    }
+                    return null;
+                  },
+                ),
+              const SizedBox(height: 16),
               TextFormField(
                 controller: _emailController,
                 decoration: InputDecoration(
@@ -332,6 +350,7 @@ class _AuthScreenState extends State<AuthScreen> {
         onPressed: () {
           if (_formKey.currentState!.validate()) {
             _viewModel.register(
+              _nameController.text,
               _emailController.text,
               _passwordController.text,
             );

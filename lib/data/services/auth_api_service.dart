@@ -42,4 +42,12 @@ class AuthApiService {
       return Result.error(e);
     }
   }
+
+  Future<Result<void>> updateUserName(String userName) async {
+    return Ok(FirebaseAuth.instance.currentUser!.updateDisplayName(userName));
+  }
+
+  Future<Result<void>> updateUserPhoto(String path) async {
+    return Ok(FirebaseAuth.instance.currentUser!.updatePhotoURL(path));
+  }
 }

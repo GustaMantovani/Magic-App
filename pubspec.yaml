@@ -15,6 +15,7 @@ dependencies:
   firebase_core: ^4.2.1
   firebase_auth: ^6.1.2
   cloud_firestore: ^6.1.0
+  image_picker: ^1.2.1
   url_launcher: ^6.3.1
 
 dev_dependencies:
@@ -31,3 +32,6 @@ flutter_launcher_icons:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/
+    - assets/icon/

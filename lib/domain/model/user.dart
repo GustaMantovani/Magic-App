@@ -5,6 +5,8 @@ class User {
   late String email;
   late String password;
   String? displayName;
+  String? photoUrl;
+  List<Card>? favorites;
 
   static final User _instance = User._internal();
 
@@ -25,7 +27,12 @@ class User {
     this.email = email;
     this.password = password;
     this.displayName = displayName;
+    this.favorites = favorites;
   }
+
+  @override
+  String toString() =>
+      'User(id: $id, email: $email, displayName: $displayName)';
 
   Map<String, dynamic> toUserData() => {'displayName': displayName};
 }

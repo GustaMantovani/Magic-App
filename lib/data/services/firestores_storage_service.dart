@@ -21,6 +21,10 @@ class FirestoresStorageService {
     return Ok(null);
   }
 
+  Future<Result<void>> saveUserName(String name) async {
+    return Ok(FirebaseAuth.instance.currentUser?.updateDisplayName(name));
+  }
+
   Future<User?> getCurrentUser() async {
     final user = FirebaseAuth.instance.currentUser;
     return user;

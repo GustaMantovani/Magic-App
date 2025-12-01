@@ -7,7 +7,8 @@ abstract class AuthRepository {
     String email,
     String password,
   );
-  Future<Result<UserCredential>> createUserWithEmailAndPassword(
+  Future<Result<void>> signUpUser(
+    String userName,
     String email,
     String password,
   );

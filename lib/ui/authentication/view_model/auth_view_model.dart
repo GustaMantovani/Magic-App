@@ -42,11 +42,8 @@ class AuthViewModel extends ChangeNotifier {
     }
   }
 
-  Future<void> register(String email, String password) async {
-    final result = await _authRepository.createUserWithEmailAndPassword(
-      email,
-      password,
-    );
+  Future<void> register(String name, String email, String password) async {
+    final result = await _authRepository.signUpUser(name, email, password);
     switch (result) {
       case Ok(value: final _):
         isRunning = false;

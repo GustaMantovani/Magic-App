@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:magic/ui/core/themes/app_theme.dart';
 
 class Navbar extends StatelessWidget {
   final List<NavigationItem> items;
@@ -14,10 +15,31 @@ class Navbar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return NavigationBar(
-      onDestinationSelected: onDestinationSelected,
-      selectedIndex: currentIndex,
-      destinations: items.map((item) => item.destination).toList(),
+    return Container(
+      decoration: BoxDecoration(
+        boxShadow: [
+          BoxShadow(
+            color: AppTheme.magicColor.withOpacity(0.1),
+            blurRadius: 10,
+            spreadRadius: 0,
+            offset: const Offset(0, -2),
+          ),
+        ],
+      ),
+      child: NavigationBar(
+        onDestinationSelected: onDestinationSelected,
+        selectedIndex: currentIndex,
+        destinations: items.map((item) => item.destination).toList(),
+        elevation: 8,
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        indicatorColor: AppTheme.magicColor.withOpacity(0.15),
+        indicatorShape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        height: 70,
+        animationDuration: const Duration(milliseconds: 300),
+      ),
     );
   }
 }

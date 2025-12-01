@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:magic/domain/model/user.dart';
+import 'package:magic/ui/core/themes/app_theme.dart';
 import 'package:magic/ui/core/ui/user_image.dart';
 import 'package:magic/ui/help/widgets/help_screen.dart';
 import 'package:magic/ui/user_edit/widgets/user_edit_screen.dart';
@@ -13,56 +14,224 @@ class SideMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final viewModel = context.read<DrawerViewModel>();
+    final user = User();
+
     return Drawer(
-      child: ListView(
-        padding: EdgeInsets.zero,
+      child: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [AppTheme.magicColor.withOpacity(0.05), Colors.transparent],
+          ),
+        ),
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            // Custom Drawer Header
+            _buildDrawerHeader(context, user),
+
+            const SizedBox(height: 8),
+
+            // Menu Items
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12.0),
+              child: Column(
+                children: [
+                  _buildMenuItem(
+                    context,
+                    icon: Icons.person_outline,
+                    title: 'Edit Profile',
+                    subtitle: 'Update your information',
+                    color: AppTheme.magicColor,
+                    onTap: () {
+                      pop();
+                      push(const UserEditScreen());
+                    },
+                  ),
+                  const SizedBox(height: 8),
+                  _buildMenuItem(
+                    context,
+                    icon: Icons.help_outline,
+                    title: 'Help & Resources',
+                    subtitle: 'Learn how to use the app',
+                    color: Colors.blue,
+                    onTap: () {
+                      pop();
+                      push(const HelpScreen());
+                    },
+                  ),
+                  const SizedBox(height: 8),
+                  _buildMenuItem(
+                    context,
+                    icon: Icons.logout,
+                    title: 'Logout',
+                    subtitle: 'Sign out of your account',
+                    color: Colors.red,
+                    onTap: () {
+                      pop();
+                      viewModel.logout();
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDrawerHeader(BuildContext context, User user) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(24, 48, 24, 24),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            AppTheme.magicColor.withOpacity(0.2),
+            AppTheme.magicColor.withOpacity(0.1),
+          ],
+        ),
+        border: Border(
+          bottom: BorderSide(
+            color: AppTheme.magicColor.withOpacity(0.2),
+            width: 1,
+          ),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          DrawerHeader(
-            decoration: BoxDecoration(),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(User().displayName!),
-                UserImage(imagePath: User().photoUrl, size: 100),
+          // Profile Picture
+          Container(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: AppTheme.magicColor.withOpacity(0.3),
+                  blurRadius: 12,
+                  spreadRadius: 2,
+                  offset: const Offset(0, 4),
+                ),
               ],
             ),
+            child: UserImage(
+              imagePath: user.photoUrl,
+              size: 80,
+              showBorder: true,
+            ),
           ),
-          ListTile(
-            leading: const Icon(Icons.edit),
-            title: const Text("Edit User Data"),
-            subtitle: const Text("name, login, password ..."),
-            trailing: const Icon(Icons.arrow_forward),
-            onTap: () async {
-              // Close side menu
-              pop();
 
-              push(const UserEditScreen());
-            },
+          const SizedBox(height: 16),
+
+          // User Name
+          Text(
+            user.displayName ?? 'Planeswalker',
+            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: AppTheme.magicColor,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
-          ListTile(
-            leading: const Icon(Icons.help),
-            title: const Text("Help"),
-            subtitle: const Text("how to use"),
-            trailing: const Icon(Icons.arrow_forward),
-            onTap: () {
-              // Close side menu
-              pop();
 
-              push(const HelpScreen());
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.exit_to_app),
-            title: const Text("Logout"),
-            subtitle: const Text("Logout"),
-            trailing: const Icon(Icons.arrow_forward),
-            onTap: () {
-              pop();
+          const SizedBox(height: 4),
 
-              viewModel.logout();
-            },
+          // User Email
+          Row(
+            children: [
+              Icon(
+                Icons.email_outlined,
+                size: 16,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  user.email,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildMenuItem(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    return Card(
+      elevation: 2,
+      shadowColor: color.withOpacity(0.2),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: color.withOpacity(0.2), width: 1),
+          ),
+          child: Row(
+            children: [
+              // Icon Container
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: color.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(icon, color: color, size: 24),
+              ),
+
+              const SizedBox(width: 16),
+
+              // Text Content
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: color,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              // Arrow Icon
+              Icon(
+                Icons.arrow_forward_ios,
+                color: color.withOpacity(0.5),
+                size: 16,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -20,7 +20,7 @@ class MagicCardWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         child: Container(
           width: 180,
-          height: 250,
+          height: 240,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             gradient: LinearGradient(
@@ -41,7 +41,7 @@ class MagicCardWidget extends StatelessWidget {
             children: [
               // Image area
               Container(
-                height: 120,
+                height: 240,
                 width: double.infinity,
                 decoration: BoxDecoration(
                   borderRadius: const BorderRadius.only(

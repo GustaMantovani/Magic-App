@@ -1,16 +1,22 @@
-# magic
+# Magic App
 
-A new Flutter project.
+A **Magic: The Gathering** deck builder app for mobile, built with Flutter.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- **Authentication** — sign up and log in with email and password via Firebase Auth
+- **Deck management** — create, edit, and delete decks with real-time sync via Firestore
+- **Deck validation** — rules enforced automatically: 60–100 cards per deck, 4-copy limit per card (except basic lands)
+- **Card browsing** — search the full Scryfall database with a card grid view
+- **Deck viewer** — view deck cards grouped by type
+- **User profile** — update display name and profile photo
 
-A few resources to get you started if this is your first Flutter project:
+## Navigation
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+The main screen uses an `IndexedStack` with three tabs via `NavigationBar`:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+1. **Home** — deck building tips
+2. **Decks** — manage your decks
+3. **Cards** — browse and search cards
+
+Sub-screens (deck builder, deck viewer, profile) are pushed onto the stack via `NavigationService`.

@@ -1,4 +1,4 @@
-import 'package:magic/domain/model/deck.dart';
+import 'package:magic/domain/models/deck.dart';
 import 'package:magic/utils/result.dart';
 
 abstract class DeckRepository {

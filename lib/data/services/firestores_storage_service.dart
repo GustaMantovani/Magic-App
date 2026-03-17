@@ -1,8 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:magic/domain/model/deck.dart';
+import 'package:magic/domain/models/deck.dart';
 import 'package:magic/utils/result.dart';
-import 'package:magic/domain/model/user.dart' as user;
+import 'package:magic/domain/models/user.dart' as user;
 
 class FirestoresStorageService {
   static const String _usersCollectionPath = 'users';

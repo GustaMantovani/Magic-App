@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:magic/domain/model/card.dart' as magic;
+import 'package:magic/domain/models/card.dart' as magic;
 import 'package:magic/ui/core/ui/card_widget.dart';
 
-import '../helpers.dart';
+import '../../testing/models/factories.dart';
 
 void main() {
   Widget buildSubject(magic.Card card, {VoidCallback? onTap}) => MaterialApp(

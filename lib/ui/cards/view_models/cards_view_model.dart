@@ -1,6 +1,6 @@
 import 'package:magic/data/repositories/cards/card_repository.dart';
-import 'package:magic/domain/model/card.dart';
-import 'package:magic/ui/core/abstract_view_model.dart';
+import 'package:magic/domain/models/card.dart';
+import 'package:magic/ui/core/view_models/abstract_view_model.dart';
 
 class CardsViewModel extends ViewModel<List<Card>> {
   final CardRepository _cardRepository;

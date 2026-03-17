@@ -2,11 +2,12 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:magic/data/repositories/deck/deck_repository.dart';
-import 'package:magic/domain/model/deck.dart';
-import 'package:magic/ui/decks/view_model/decks_view_model.dart';
+import 'package:magic/domain/models/deck.dart';
+import 'package:magic/ui/decks/view_models/decks_view_model.dart';
 import 'package:magic/utils/result.dart';
 
-import '../../helpers.dart';
+import '../../../testing/fakes/repositories.dart';
+import '../../../testing/models/factories.dart';
 
 void main() {
   group('DecksViewModel', () {

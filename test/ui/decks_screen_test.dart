@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:magic/ui/deck_build/view_model/deck_build_view_model.dart';
-import 'package:magic/ui/decks/view_model/decks_view_model.dart';
+import 'package:magic/ui/deck_build/view_models/deck_build_view_model.dart';
+import 'package:magic/ui/decks/view_models/decks_view_model.dart';
 import 'package:magic/ui/decks/widgets/deck_widget.dart';
 import 'package:magic/ui/decks/widgets/decks_screen.dart';
 import 'package:provider/provider.dart';
 
-import '../helpers.dart';
+import '../../testing/fakes/repositories.dart';
+import '../../testing/models/factories.dart';
 
 void main() {
   Widget buildSubject(DecksViewModel decksViewModel) => MaterialApp(

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers.dart';
+import '../../testing/models/factories.dart';
 
 void main() {
   group('Deck.validation', () {

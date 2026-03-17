@@ -1,4 +1,4 @@
-import 'package:magic/domain/model/deck_card.dart';
+import 'package:magic/domain/models/deck_card.dart';
 
 class Deck {
   final String id;

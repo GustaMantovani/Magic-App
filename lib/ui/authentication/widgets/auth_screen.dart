@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:magic/ui/authentication/view_model/auth_view_model.dart';
+import 'package:magic/ui/authentication/view_models/auth_view_model.dart';
 import 'package:magic/ui/core/themes/app_theme.dart';
 import 'package:magic/ui/core/ui/magic_dialog.dart';
 import 'package:magic/ui/core/ui/auth_text_form.dart';

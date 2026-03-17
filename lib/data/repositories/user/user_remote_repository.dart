@@ -1,6 +1,6 @@
 import 'package:magic/data/repositories/user/user_repository.dart';
 import 'package:magic/data/services/auth_api_service.dart';
-import 'package:magic/domain/model/user.dart';
+import 'package:magic/domain/models/user.dart';
 import 'package:magic/utils/result.dart';
 
 class UserRemoteRepository extends UserRepository {

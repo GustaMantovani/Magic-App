@@ -1,10 +1,10 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:magic/domain/model/user.dart' as magic_user;
+import 'package:magic/domain/models/user.dart' as magic_user;
 import 'package:magic/ui/core/themes/app_theme.dart';
 import 'package:magic/ui/core/ui/magic_dialog.dart';
-import 'package:magic/ui/user_edit/view_model/user_edit_view_model.dart';
+import 'package:magic/ui/user_edit/view_models/user_edit_view_model.dart';
 import 'package:provider/provider.dart';
 
 class UserEditScreen extends StatefulWidget {

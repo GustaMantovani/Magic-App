@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart' hide Card;
-import 'package:magic/domain/model/card.dart';
-import 'package:magic/domain/model/deck.dart';
+import 'package:magic/domain/models/card.dart';
+import 'package:magic/domain/models/deck.dart';
 import 'package:magic/ui/core/themes/app_theme.dart';
 import 'package:magic/ui/core/ui/card_details.dart';
 import 'package:magic/ui/core/ui/magic_dialog.dart';
-import 'package:magic/ui/deck_build/view_model/deck_build_view_model.dart';
+import 'package:magic/ui/deck_build/view_models/deck_build_view_model.dart';
 import 'package:magic/utils/stack_navigator.dart';
 import 'package:provider/provider.dart';
 

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:magic/domain/model/user.dart';
+import 'package:magic/domain/models/user.dart';
 import 'package:magic/ui/core/themes/app_theme.dart';
 import 'package:magic/ui/core/ui/user_image.dart';
 import 'package:magic/ui/help/widgets/help_screen.dart';
 import 'package:magic/ui/user_edit/widgets/user_edit_screen.dart';
 import 'package:magic/utils/stack_navigator.dart';
-import 'package:magic/ui/core/view_model/drawer_view_model.dart';
+import 'package:magic/ui/core/view_models/drawer_view_model.dart';
 import 'package:provider/provider.dart';
 
 class SideMenu extends StatelessWidget {

@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:magic/data/repositories/deck/deck_repository.dart';
-import 'package:magic/domain/model/deck.dart';
+import 'package:magic/domain/models/deck.dart';
 import 'package:magic/utils/result.dart';
 
 class DecksViewModel extends ChangeNotifier {

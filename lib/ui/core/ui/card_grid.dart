@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart' hide Card;
-import 'package:magic/domain/model/card.dart';
+import 'package:magic/domain/models/card.dart';
 import 'package:magic/ui/core/ui/card_widget.dart';
 
 class CardGrid extends StatelessWidget {

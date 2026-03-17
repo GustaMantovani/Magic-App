@@ -3,7 +3,7 @@ import 'package:magic/data/repositories/auth/auth_repository.dart';
 import 'package:magic/data/services/auth_api_service.dart';
 import 'package:magic/data/services/firestores_storage_service.dart';
 import 'package:magic/utils/result.dart';
-import 'package:magic/domain/model/user.dart' as user;
+import 'package:magic/domain/models/user.dart' as user;
 
 class AuthRemoteRepository implements AuthRepository {
   final AuthApiService _authApiService;

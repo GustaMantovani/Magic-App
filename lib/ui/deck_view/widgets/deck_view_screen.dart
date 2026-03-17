@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:magic/domain/model/deck_card.dart';
+import 'package:magic/domain/models/deck_card.dart';
 import 'package:magic/ui/core/themes/app_theme.dart';
-import 'package:magic/ui/deck_view/view_model/deck_view_view_model.dart';
+import 'package:magic/ui/deck_view/view_models/deck_view_view_model.dart';
 import 'package:provider/provider.dart';
 
 class DeckViewScreen extends StatelessWidget {

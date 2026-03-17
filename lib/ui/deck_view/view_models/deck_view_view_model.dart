@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:magic/domain/model/deck.dart';
-import 'package:magic/domain/model/deck_card.dart';
+import 'package:magic/domain/models/deck.dart';
+import 'package:magic/domain/models/deck_card.dart';
 
 class DeckViewViewModel extends ChangeNotifier {
   final Deck deck;

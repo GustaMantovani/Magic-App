@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:magic/ui/decks/widgets/deck_widget.dart';
 
-import '../helpers.dart';
+import '../../testing/models/factories.dart';
 
 void main() {
   Widget buildSubject({

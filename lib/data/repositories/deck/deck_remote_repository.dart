@@ -1,6 +1,6 @@
 import 'package:magic/data/repositories/deck/deck_repository.dart';
 import 'package:magic/data/services/firestores_storage_service.dart';
-import 'package:magic/domain/model/deck.dart';
+import 'package:magic/domain/models/deck.dart';
 import 'package:magic/utils/result.dart';
 
 class DeckRemoteRepository implements DeckRepository {

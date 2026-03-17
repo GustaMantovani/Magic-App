@@ -1,7 +1,7 @@
 import 'package:magic/utils/result.dart';
 import 'package:magic/data/repositories/cards/card_repository.dart';
 import 'package:magic/data/services/scryfall_api_service.dart';
-import 'package:magic/domain/model/card.dart';
+import 'package:magic/domain/models/card.dart';
 import 'package:magic/utils/card.dart';
 import 'package:scryfall_api/scryfall_api.dart';
 

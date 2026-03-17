@@ -1,4 +1,4 @@
-import 'package:magic/domain/model/card.dart';
+import 'package:magic/domain/models/card.dart';
 
 class User {
   late String id;

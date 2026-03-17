@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart' hide Card;
-import 'package:magic/domain/model/card.dart';
+import 'package:magic/domain/models/card.dart';
 import 'package:magic/ui/core/ui/card_details.dart';
-import 'package:magic/ui/cards/view_model/cards_view_model.dart';
+import 'package:magic/ui/cards/view_models/cards_view_model.dart';
 import 'package:magic/ui/core/ui/card_grid.dart';
 import 'package:magic/utils/stack_navigator.dart';
 import 'package:provider/provider.dart';

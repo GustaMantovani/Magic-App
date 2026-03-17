@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:magic/ui/cards/view_model/cards_view_model.dart';
+import 'package:magic/ui/cards/view_models/cards_view_model.dart';
 import 'package:magic/ui/cards/widgets/cards_screen.dart';
 import 'package:magic/ui/core/ui/card_widget.dart';
 import 'package:provider/provider.dart';
 
-import '../helpers.dart';
+import '../../testing/fakes/repositories.dart';
+import '../../testing/models/factories.dart';
 
 void main() {
   Widget buildSubject(CardsViewModel viewModel) => MaterialApp(

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:magic/ui/deck_view/view_model/deck_view_view_model.dart';
+import 'package:magic/ui/deck_view/view_models/deck_view_view_model.dart';
 
-import '../../helpers.dart';
+import '../../../testing/models/factories.dart';
 
 void main() {
   group('DeckViewViewModel', () {

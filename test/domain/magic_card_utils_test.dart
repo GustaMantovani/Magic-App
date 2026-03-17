@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:magic/utils/card.dart';
 
-import '../../helpers.dart';
+import '../../testing/models/factories.dart';
 
 void main() {
   group('MagicCardUtils.getColorForMana', () {

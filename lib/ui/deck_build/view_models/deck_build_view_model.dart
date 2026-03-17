@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart' hide Card;
 import 'package:magic/data/repositories/cards/card_repository.dart';
 import 'package:magic/data/repositories/deck/deck_repository.dart';
-import 'package:magic/domain/model/card.dart';
-import 'package:magic/domain/model/deck.dart';
-import 'package:magic/domain/model/deck_card.dart';
+import 'package:magic/domain/models/card.dart';
+import 'package:magic/domain/models/deck.dart';
+import 'package:magic/domain/models/deck_card.dart';
 import 'package:magic/utils/result.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 

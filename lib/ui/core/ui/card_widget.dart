@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:magic/domain/model/card.dart' as magic;
+import 'package:magic/domain/models/card.dart' as magic;
 import 'package:magic/ui/core/themes/app_theme.dart';
 import 'package:magic/utils/card.dart';
 

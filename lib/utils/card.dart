@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart' as material;
-import 'package:magic/domain/model/card.dart';
+import 'package:magic/domain/models/card.dart';
 import 'package:scryfall_api/scryfall_api.dart';
 
 List<String> _extractTypes(String typeLine) {

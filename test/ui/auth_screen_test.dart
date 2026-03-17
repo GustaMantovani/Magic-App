@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:magic/ui/authentication/view_model/auth_view_model.dart';
+import 'package:magic/ui/authentication/view_models/auth_view_model.dart';
 import 'package:magic/ui/authentication/widgets/auth_screen.dart';
 import 'package:provider/provider.dart';
 
-import '../helpers.dart';
+import '../../testing/fakes/repositories.dart';
 
 void main() {
   late AuthViewModel viewModel;

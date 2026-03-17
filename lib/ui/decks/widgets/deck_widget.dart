@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:magic/domain/model/deck.dart';
+import 'package:magic/domain/models/deck.dart';
 import 'package:magic/ui/core/themes/app_theme.dart';
 
 class DeckWidget extends StatelessWidget {

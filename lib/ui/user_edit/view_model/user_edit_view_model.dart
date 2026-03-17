@@ -29,15 +29,19 @@ class UserEditViewModel extends ChangeNotifier {
   }
 
   Future<void> updateUserPhoto(String path) async {
-    var result = await _repository.updateUserPhoto(path);
+    running = true;
+    notifyListeners();
+
+    final result = await _repository.updateUserPhoto(path);
 
     switch (result) {
       case Ok<void>():
         break;
       case Error<void>():
-        break;
+        error = result.error;
     }
 
+    running = false;
     notifyListeners();
   }
 }

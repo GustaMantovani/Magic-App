@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:magic/ui/core/ui/magic_dialog.dart';
 import 'package:magic/ui/deck_build/widgets/deck_build_screen.dart';
+import 'package:magic/ui/deck_view/view_model/deck_view_view_model.dart';
+import 'package:magic/ui/deck_view/widgets/deck_view_screen.dart';
 import 'package:magic/ui/decks/view_model/decks_view_model.dart';
 import 'package:magic/ui/decks/widgets/deck_widget.dart';
 import 'package:magic/utils/stack_navigator.dart';
@@ -95,7 +97,7 @@ class _DecksScreenState extends State<DecksScreen> {
                 return DeckWidget(
                   deck: deck,
                   onTap: () {
-                    // TODO: Navigate to deck view screen
+                    push(DeckViewScreen(viewModel: DeckViewViewModel(deck)));
                   },
                   onEdit: () {
                     push(

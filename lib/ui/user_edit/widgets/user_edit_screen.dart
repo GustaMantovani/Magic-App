@@ -469,6 +469,7 @@ class _UserEditScreenState extends State<UserEditScreen> {
       final pickedImage = await ImagePicker().pickImage(source: source);
 
       if (pickedImage != null) {
+        if (!mounted) return;
         final viewModel = context.read<UserEditViewModel>();
         await viewModel.updateUserPhoto(pickedImage.path);
 

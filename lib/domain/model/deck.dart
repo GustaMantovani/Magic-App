@@ -3,7 +3,7 @@ import 'package:magic/domain/model/deck_card.dart';
 class Deck {
   final String id;
   final String userId;
-  String name;
+  final String name;
   final List<DeckCard> cards;
 
   Deck({

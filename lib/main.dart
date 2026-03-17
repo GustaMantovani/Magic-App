@@ -22,6 +22,7 @@ import 'package:magic/ui/home/widgets/home_screen.dart';
 import 'package:magic/ui/core/view_model/drawer_view_model.dart';
 import 'package:magic/ui/core/ui/error_screen.dart';
 import 'package:magic/ui/user_edit/view_model/user_edit_view_model.dart';
+import 'package:magic/data/services/scryfall_http_client.dart';
 import 'package:magic/utils/navigation_service.dart';
 import 'package:provider/provider.dart';
 import 'package:scryfall_api/scryfall_api.dart' as scryfall;
@@ -36,7 +37,9 @@ void main() async {
     MultiProvider(
       providers: [
         Provider<scryfall.ScryfallApiClient>(
-          create: (context) => scryfall.ScryfallApiClient(),
+          create: (context) => scryfall.ScryfallApiClient(
+            httpClient: ScryfallHttpClient(),
+          ),
         ),
         Provider<AuthApiService>(create: (context) => AuthApiService()),
         Provider<FirestoresStorageService>(

@@ -239,10 +239,6 @@ class _DeckBuildScreenState extends State<DeckBuildScreen> {
       return const Center(child: Text('Search for cards'));
     }
 
-    if (viewModel.availableCards.isEmpty && viewModel.searchQuery == '') {
-      return const Center(child: Text('Search for cards'));
-    }
-
     if (viewModel.availableCards.isEmpty) {
       return const Center(child: Text('No cards found'));
     }

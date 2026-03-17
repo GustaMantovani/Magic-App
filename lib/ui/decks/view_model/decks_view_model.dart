@@ -40,8 +40,8 @@ class DecksViewModel extends ChangeNotifier {
     );
   }
 
-  void refresh() {
-    decksSubscription?.cancel();
+  Future<void> refresh() async {
+    await decksSubscription?.cancel();
     _listenToDecks();
   }
 

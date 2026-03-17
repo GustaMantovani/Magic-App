@@ -82,9 +82,6 @@ class DeckBuildViewModel extends ChangeNotifier {
 
   void setDeckName(String name) {
     _deckName = name;
-
-    if (isEditing()) _editingDeck!.name = name;
-
     notifyListeners();
   }
 

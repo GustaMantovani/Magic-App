@@ -44,10 +44,20 @@ class AuthApiService {
   }
 
   Future<Result<void>> updateUserName(String userName) async {
-    return Ok(FirebaseAuth.instance.currentUser!.updateDisplayName(userName));
+    try {
+      await FirebaseAuth.instance.currentUser!.updateDisplayName(userName);
+      return Result.ok(null);
+    } on FirebaseAuthException catch (e) {
+      return Result.error(e);
+    }
   }
 
   Future<Result<void>> updateUserPhoto(String path) async {
-    return Ok(FirebaseAuth.instance.currentUser!.updatePhotoURL(path));
+    try {
+      await FirebaseAuth.instance.currentUser!.updatePhotoURL(path);
+      return Result.ok(null);
+    } on FirebaseAuthException catch (e) {
+      return Result.error(e);
+    }
   }
 }

@@ -44,6 +44,7 @@ class ScryfallApiService {
       final response = await _apiService.searchCards(query);
       return Result.ok(response);
     } on ScryfallException catch (e) {
+      if (e.status == 404) return Result.ok(PaginableList(data: [], hasMore: false, totalCards: 0));
       return Result.error(Exception('Scryfall API error: ${e.details}'));
     } catch (e) {
       return Result.error(Exception('Unexpected error: ${e.toString()}'));

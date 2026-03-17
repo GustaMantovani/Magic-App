@@ -16,7 +16,7 @@ class CardsViewModel extends ViewModel<List<Card>> {
   Future<void> load({bool forcedUpdate = false}) async {
     await repositoryLoad(
       forcedUpdate: forcedUpdate,
-      repositoryCall: () => _cardRepository.getNRandomCards(0),
+      repositoryCall: () => _cardRepository.getNRandomCards(20),
     );
   }
 

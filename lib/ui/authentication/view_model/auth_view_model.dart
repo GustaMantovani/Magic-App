@@ -43,6 +43,9 @@ class AuthViewModel extends ChangeNotifier {
   }
 
   Future<void> register(String name, String email, String password) async {
+    isRunning = true;
+    notifyListeners();
+
     final result = await _authRepository.signUpUser(name, email, password);
     switch (result) {
       case Ok(value: final _):
@@ -53,7 +56,6 @@ class AuthViewModel extends ChangeNotifier {
 
         if (err.runtimeType == FirebaseAuthException) {
           var firebaseError = err as FirebaseAuthException;
-          print(err.code);
           if (firebaseError.code == "email-already-in-use") {
             errorMessage = "Email already registered";
           } else {

@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:magic/ui/cards/widgets/cards_screen.dart';
@@ -62,10 +63,12 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(child: IndexedStack(
-        index: _currentIndex,
-        children: _navigationItems.map((item) => item.screen).toList(),
-      )),
+      body: SafeArea(
+        child: IndexedStack(
+          index: _currentIndex,
+          children: _navigationItems.map((item) => item.screen).toList(),
+        ),
+      ),
       appBar: AppBar(),
       drawer: const SideMenu(),
       bottomNavigationBar: Navbar(
@@ -110,7 +113,7 @@ class _HomeContent extends StatelessWidget {
     );
   }
 
-  Widget _buildWelcomeCard(BuildContext context, magic_user.User user) {
+  Widget _buildWelcomeCard(BuildContext context, magic_user.User _) {
     return Card(
       elevation: 8,
       shadowColor: AppTheme.magicColor.withOpacity(0.3),
@@ -164,17 +167,18 @@ class _HomeContent extends StatelessWidget {
                               ).colorScheme.onSurfaceVariant,
                             ),
                       ),
-                      // const SizedBox(height: 4),
-                      // Text(
-                      //   user.displayName ?? 'Planeswalker',
-                      //   style: Theme.of(context).textTheme.headlineSmall
-                      //       ?.copyWith(
-                      //         fontWeight: FontWeight.bold,
-                      //         color: AppTheme.magicColor,
-                      //       ),
-                      //   maxLines: 1,
-                      //   overflow: TextOverflow.ellipsis,
-                      // ),
+                      const SizedBox(height: 4),
+                      Text(
+                        FirebaseAuth.instance.currentUser?.displayName ??
+                            'Planeswalker',
+                        style: Theme.of(context).textTheme.headlineSmall
+                            ?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: AppTheme.magicColor,
+                            ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ],
                   ),
                 ),

@@ -33,7 +33,7 @@ class MagicDialog extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: AppTheme.magicColor.withOpacity(0.3),
+              color: AppTheme.magicColor.withValues(alpha: 0.3),
               blurRadius: 20,
               spreadRadius: 2,
               offset: const Offset(0, 8),
@@ -49,10 +49,10 @@ class MagicDialog extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: (iconColor ?? AppTheme.magicColor).withOpacity(0.1),
+                  color: (iconColor ?? AppTheme.magicColor).withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: (iconColor ?? AppTheme.magicColor).withOpacity(0.3),
+                    color: (iconColor ?? AppTheme.magicColor).withValues(alpha: 0.3),
                     width: 2,
                   ),
                 ),

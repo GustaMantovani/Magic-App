@@ -11,7 +11,7 @@ class CardDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black.withOpacity(0.9),
+      backgroundColor: Colors.black.withValues(alpha: 0.9),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -43,7 +43,7 @@ class CardDetails extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
-                      color: AppTheme.magicColor.withOpacity(0.4),
+                      color: AppTheme.magicColor.withValues(alpha: 0.4),
                       blurRadius: 20,
                       spreadRadius: 2,
                     ),
@@ -72,7 +72,7 @@ class CardDetails extends StatelessWidget {
             // Card Details
             Card(
               elevation: 8,
-              shadowColor: AppTheme.magicColor.withOpacity(0.3),
+              shadowColor: AppTheme.magicColor.withValues(alpha: 0.3),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
@@ -101,10 +101,10 @@ class CardDetails extends StatelessWidget {
                               vertical: 6,
                             ),
                             decoration: BoxDecoration(
-                              color: AppTheme.magicColor.withOpacity(0.1),
+                              color: AppTheme.magicColor.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(
-                                color: AppTheme.magicColor.withOpacity(0.3),
+                                color: AppTheme.magicColor.withValues(alpha: 0.3),
                                 width: 1,
                               ),
                             ),
@@ -191,7 +191,7 @@ class CardDetails extends StatelessWidget {
                                                 boxShadow: [
                                                   BoxShadow(
                                                     color: Colors.black
-                                                        .withOpacity(0.2),
+                                                        .withValues(alpha: 0.2),
                                                     blurRadius: 4,
                                                     offset: const Offset(0, 2),
                                                   ),
@@ -248,7 +248,7 @@ class CardDetails extends StatelessWidget {
                               decoration: BoxDecoration(
                                 color: MagicCardUtils.getRarityColorFromCard(
                                   card,
-                                ).withOpacity(0.2),
+                                ).withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(8),
                                 border: Border.all(
                                   color: MagicCardUtils.getRarityColorFromCard(
@@ -300,7 +300,7 @@ class CardDetails extends StatelessWidget {
       height: 400,
       width: 300,
       decoration: BoxDecoration(
-        color: AppTheme.magicColor.withOpacity(0.1),
+        color: AppTheme.magicColor.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Center(
@@ -310,13 +310,13 @@ class CardDetails extends StatelessWidget {
             Icon(
               Icons.auto_awesome,
               size: 64,
-              color: AppTheme.magicColor.withOpacity(0.5),
+              color: AppTheme.magicColor.withValues(alpha: 0.5),
             ),
             const SizedBox(height: 16),
             Text(
               'Image not available',
               style: TextStyle(
-                color: AppTheme.magicColor.withOpacity(0.7),
+                color: AppTheme.magicColor.withValues(alpha: 0.7),
                 fontSize: 16,
               ),
             ),

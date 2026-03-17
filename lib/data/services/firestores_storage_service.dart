@@ -5,8 +5,8 @@ import 'package:magic/utils/result.dart';
 import 'package:magic/domain/model/user.dart' as user;
 
 class FirestoresStorageService {
-  static const String _USERS_COLLECTION_PATH = 'users';
-  static const String _DECKS_SUBCOLLECTION = 'decks';
+  static const String _usersCollectionPath = 'users';
+  static const String _decksSubcollection = 'decks';
 
   Future<Result<void>> saveUser(user.User appUser) async {
     final user = FirebaseAuth.instance.currentUser;
@@ -14,7 +14,7 @@ class FirestoresStorageService {
     final uid = user!.uid;
 
     await FirebaseFirestore.instance
-        .collection(_USERS_COLLECTION_PATH)
+        .collection(_usersCollectionPath)
         .doc(uid)
         .set(appUser.toUserData());
 
@@ -45,9 +45,9 @@ class FirestoresStorageService {
 
     try {
       final deckRef = FirebaseFirestore.instance
-          .collection(_USERS_COLLECTION_PATH)
+          .collection(_usersCollectionPath)
           .doc(currentUser.uid)
-          .collection(_DECKS_SUBCOLLECTION)
+          .collection(_decksSubcollection)
           .doc(deck.id);
 
       await deckRef.set(deck.toJson(), SetOptions(merge: true));
@@ -69,9 +69,9 @@ class FirestoresStorageService {
 
     try {
       final snapshot = await FirebaseFirestore.instance
-          .collection(_USERS_COLLECTION_PATH)
+          .collection(_usersCollectionPath)
           .doc(currentUser.uid)
-          .collection(_DECKS_SUBCOLLECTION)
+          .collection(_decksSubcollection)
           .get();
 
       final decks = snapshot.docs
@@ -94,9 +94,9 @@ class FirestoresStorageService {
     }
 
     return FirebaseFirestore.instance
-        .collection(_USERS_COLLECTION_PATH)
+        .collection(_usersCollectionPath)
         .doc(currentUser.uid)
-        .collection(_DECKS_SUBCOLLECTION)
+        .collection(_decksSubcollection)
         .snapshots()
         .map(
           (snapshot) =>
@@ -113,9 +113,9 @@ class FirestoresStorageService {
 
     try {
       final doc = await FirebaseFirestore.instance
-          .collection(_USERS_COLLECTION_PATH)
+          .collection(_usersCollectionPath)
           .doc(currentUser.uid)
-          .collection(_DECKS_SUBCOLLECTION)
+          .collection(_decksSubcollection)
           .doc(deckId)
           .get();
 
@@ -141,9 +141,9 @@ class FirestoresStorageService {
 
     try {
       await FirebaseFirestore.instance
-          .collection(_USERS_COLLECTION_PATH)
+          .collection(_usersCollectionPath)
           .doc(currentUser.uid)
-          .collection(_DECKS_SUBCOLLECTION)
+          .collection(_decksSubcollection)
           .doc(deckId)
           .delete();
 

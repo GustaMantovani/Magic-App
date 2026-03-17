@@ -25,7 +25,7 @@ class DeckWidget extends StatelessWidget {
 
     return Card(
       elevation: 6,
-      shadowColor: AppTheme.magicColor.withOpacity(0.3),
+      shadowColor: AppTheme.magicColor.withValues(alpha: 0.3),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: InkWell(
         onTap: onTap,
@@ -38,11 +38,11 @@ class DeckWidget extends StatelessWidget {
               end: Alignment.bottomRight,
               colors: [
                 Theme.of(context).colorScheme.surface,
-                Theme.of(context).colorScheme.surface.withOpacity(0.95),
+                Theme.of(context).colorScheme.surface.withValues(alpha: 0.95),
               ],
             ),
             border: Border.all(
-              color: AppTheme.magicColor.withOpacity(0.2),
+              color: AppTheme.magicColor.withValues(alpha: 0.2),
               width: 1.5,
             ),
           ),
@@ -53,14 +53,14 @@ class DeckWidget extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppTheme.magicColor.withOpacity(0.1),
+                  color: AppTheme.magicColor.withValues(alpha: 0.1),
                   borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(16),
                     topRight: Radius.circular(16),
                   ),
                   border: Border(
                     bottom: BorderSide(
-                      color: AppTheme.magicColor.withOpacity(0.2),
+                      color: AppTheme.magicColor.withValues(alpha: 0.2),
                       width: 1,
                     ),
                   ),
@@ -70,7 +70,7 @@ class DeckWidget extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: AppTheme.magicColor.withOpacity(0.15),
+                        color: AppTheme.magicColor.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Icon(
@@ -135,10 +135,10 @@ class DeckWidget extends StatelessWidget {
                           vertical: 6,
                         ),
                         decoration: BoxDecoration(
-                          color: AppTheme.magicColor.withOpacity(0.1),
+                          color: AppTheme.magicColor.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                            color: AppTheme.magicColor.withOpacity(0.3),
+                            color: AppTheme.magicColor.withValues(alpha: 0.3),
                             width: 1,
                           ),
                         ),

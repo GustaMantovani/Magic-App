@@ -22,7 +22,7 @@ class SideMenu extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [AppTheme.magicColor.withOpacity(0.05), Colors.transparent],
+            colors: [AppTheme.magicColor.withValues(alpha: 0.05), Colors.transparent],
           ),
         ),
         child: ListView(
@@ -90,13 +90,13 @@ class SideMenu extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            AppTheme.magicColor.withOpacity(0.2),
-            AppTheme.magicColor.withOpacity(0.1),
+            AppTheme.magicColor.withValues(alpha: 0.2),
+            AppTheme.magicColor.withValues(alpha: 0.1),
           ],
         ),
         border: Border(
           bottom: BorderSide(
-            color: AppTheme.magicColor.withOpacity(0.2),
+            color: AppTheme.magicColor.withValues(alpha: 0.2),
             width: 1,
           ),
         ),
@@ -110,7 +110,7 @@ class SideMenu extends StatelessWidget {
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: AppTheme.magicColor.withOpacity(0.3),
+                  color: AppTheme.magicColor.withValues(alpha: 0.3),
                   blurRadius: 12,
                   spreadRadius: 2,
                   offset: const Offset(0, 4),
@@ -175,7 +175,7 @@ class SideMenu extends StatelessWidget {
   }) {
     return Card(
       elevation: 2,
-      shadowColor: color.withOpacity(0.2),
+      shadowColor: color.withValues(alpha: 0.2),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: InkWell(
         onTap: onTap,
@@ -184,7 +184,7 @@ class SideMenu extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: color.withOpacity(0.2), width: 1),
+            border: Border.all(color: color.withValues(alpha: 0.2), width: 1),
           ),
           child: Row(
             children: [
@@ -192,7 +192,7 @@ class SideMenu extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
+                  color: color.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(icon, color: color, size: 24),
@@ -226,7 +226,7 @@ class SideMenu extends StatelessWidget {
               // Arrow Icon
               Icon(
                 Icons.arrow_forward_ios,
-                color: color.withOpacity(0.5),
+                color: color.withValues(alpha: 0.5),
                 size: 16,
               ),
             ],

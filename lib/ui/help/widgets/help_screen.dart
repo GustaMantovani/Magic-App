@@ -124,7 +124,7 @@ class HelpScreen extends StatelessWidget {
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: [
-                AppTheme.magicColor.withOpacity(0.05),
+                AppTheme.magicColor.withValues(alpha: 0.05),
                 Colors.transparent,
               ],
             ),
@@ -192,7 +192,7 @@ class HelpScreen extends StatelessWidget {
   Widget _buildAppHeader(BuildContext context) {
     return Card(
       elevation: 8,
-      shadowColor: AppTheme.magicColor.withOpacity(0.3),
+      shadowColor: AppTheme.magicColor.withValues(alpha: 0.3),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         padding: const EdgeInsets.all(24),
@@ -202,12 +202,12 @@ class HelpScreen extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              AppTheme.magicColor.withOpacity(0.1),
-              AppTheme.magicColor.withOpacity(0.05),
+              AppTheme.magicColor.withValues(alpha: 0.1),
+              AppTheme.magicColor.withValues(alpha: 0.05),
             ],
           ),
           border: Border.all(
-            color: AppTheme.magicColor.withOpacity(0.2),
+            color: AppTheme.magicColor.withValues(alpha: 0.2),
             width: 1.5,
           ),
         ),
@@ -216,7 +216,7 @@ class HelpScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: AppTheme.magicColor.withOpacity(0.15),
+                color: AppTheme.magicColor.withValues(alpha: 0.15),
                 shape: BoxShape.circle,
               ),
               child: Icon(
@@ -255,7 +255,7 @@ class HelpScreen extends StatelessWidget {
   ) {
     return Card(
       elevation: 4,
-      shadowColor: AppTheme.magicColor.withOpacity(0.2),
+      shadowColor: AppTheme.magicColor.withValues(alpha: 0.2),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       margin: const EdgeInsets.only(bottom: 16),
       child: Theme(
@@ -264,7 +264,7 @@ class HelpScreen extends StatelessWidget {
           leading: Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: AppTheme.magicColor.withOpacity(0.1),
+              color: AppTheme.magicColor.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(icon, color: AppTheme.magicColor),
@@ -325,7 +325,7 @@ class HelpScreen extends StatelessWidget {
   ) {
     return Card(
       elevation: 4,
-      shadowColor: AppTheme.magicColor.withOpacity(0.2),
+      shadowColor: AppTheme.magicColor.withValues(alpha: 0.2),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       margin: const EdgeInsets.only(bottom: 12),
       child: InkWell(
@@ -338,7 +338,7 @@ class HelpScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppTheme.magicColor.withOpacity(0.1),
+                  color: AppTheme.magicColor.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(icon, color: AppTheme.magicColor, size: 24),
@@ -367,7 +367,7 @@ class HelpScreen extends StatelessWidget {
               ),
               Icon(
                 Icons.open_in_new,
-                color: AppTheme.magicColor.withOpacity(0.5),
+                color: AppTheme.magicColor.withValues(alpha: 0.5),
                 size: 20,
               ),
             ],
@@ -381,14 +381,14 @@ class HelpScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppTheme.magicColor.withOpacity(0.05),
+        color: AppTheme.magicColor.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
         children: [
           Icon(
             Icons.info_outline,
-            color: AppTheme.magicColor.withOpacity(0.7),
+            color: AppTheme.magicColor.withValues(alpha: 0.7),
             size: 32,
           ),
           const SizedBox(height: 12),

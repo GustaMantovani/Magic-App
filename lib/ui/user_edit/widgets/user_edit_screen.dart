@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:magic/domain/model/user.dart' as magicUser;
+import 'package:magic/domain/model/user.dart' as magic_user;
 import 'package:magic/ui/core/themes/app_theme.dart';
 import 'package:magic/ui/core/ui/magic_dialog.dart';
 import 'package:magic/ui/user_edit/view_model/user_edit_view_model.dart';
@@ -17,7 +17,7 @@ class UserEditScreen extends StatefulWidget {
 class _UserEditScreenState extends State<UserEditScreen> {
   final _displayNameController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
-  final user = magicUser.User();
+  final user = magic_user.User();
 
   bool _isEditingName = false;
 
@@ -42,7 +42,7 @@ class _UserEditScreenState extends State<UserEditScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [AppTheme.magicColor.withOpacity(0.05), Colors.transparent],
+            colors: [AppTheme.magicColor.withValues(alpha: 0.05), Colors.transparent],
           ),
         ),
         child: SingleChildScrollView(
@@ -72,7 +72,7 @@ class _UserEditScreenState extends State<UserEditScreen> {
   Widget _buildProfilePictureCard() {
     return Card(
       elevation: 8,
-      shadowColor: AppTheme.magicColor.withOpacity(0.3),
+      shadowColor: AppTheme.magicColor.withValues(alpha: 0.3),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Container(
         padding: const EdgeInsets.all(24),
@@ -82,12 +82,12 @@ class _UserEditScreenState extends State<UserEditScreen> {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              AppTheme.magicColor.withOpacity(0.1),
-              AppTheme.magicColor.withOpacity(0.05),
+              AppTheme.magicColor.withValues(alpha: 0.1),
+              AppTheme.magicColor.withValues(alpha: 0.05),
             ],
           ),
           border: Border.all(
-            color: AppTheme.magicColor.withOpacity(0.2),
+            color: AppTheme.magicColor.withValues(alpha: 0.2),
             width: 1.5,
           ),
         ),
@@ -104,12 +104,12 @@ class _UserEditScreenState extends State<UserEditScreen> {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: AppTheme.magicColor.withOpacity(0.3),
+                          color: AppTheme.magicColor.withValues(alpha: 0.3),
                           width: 4,
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: AppTheme.magicColor.withOpacity(0.2),
+                            color: AppTheme.magicColor.withValues(alpha: 0.2),
                             blurRadius: 12,
                             spreadRadius: 2,
                             offset: const Offset(0, 4),
@@ -132,7 +132,7 @@ class _UserEditScreenState extends State<UserEditScreen> {
                         child: Container(
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: Colors.black.withOpacity(0.5),
+                            color: Colors.black.withValues(alpha: 0.5),
                           ),
                           child: const Center(
                             child: CircularProgressIndicator(
@@ -180,8 +180,8 @@ class _UserEditScreenState extends State<UserEditScreen> {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            AppTheme.magicColor.withOpacity(0.3),
-            AppTheme.magicColor.withOpacity(0.1),
+            AppTheme.magicColor.withValues(alpha: 0.3),
+            AppTheme.magicColor.withValues(alpha: 0.1),
           ],
         ),
       ),
@@ -189,7 +189,7 @@ class _UserEditScreenState extends State<UserEditScreen> {
         child: Icon(
           Icons.person,
           size: 64,
-          color: AppTheme.magicColor.withOpacity(0.7),
+          color: AppTheme.magicColor.withValues(alpha: 0.7),
         ),
       ),
     );
@@ -217,14 +217,14 @@ class _UserEditScreenState extends State<UserEditScreen> {
   Widget _buildUserInfoCard() {
     return Card(
       elevation: 6,
-      shadowColor: AppTheme.magicColor.withOpacity(0.2),
+      shadowColor: AppTheme.magicColor.withValues(alpha: 0.2),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: AppTheme.magicColor.withOpacity(0.2),
+            color: AppTheme.magicColor.withValues(alpha: 0.2),
             width: 1,
           ),
         ),
@@ -281,7 +281,7 @@ class _UserEditScreenState extends State<UserEditScreen> {
                             : Theme.of(context)
                                   .colorScheme
                                   .surfaceContainerHighest
-                                  .withOpacity(0.3),
+                                  .withValues(alpha: 0.3),
                       ),
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
@@ -303,7 +303,7 @@ class _UserEditScreenState extends State<UserEditScreen> {
                           width: 56,
                           height: 56,
                           decoration: BoxDecoration(
-                            color: AppTheme.magicColor.withOpacity(0.1),
+                            color: AppTheme.magicColor.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: const Center(
@@ -335,9 +335,7 @@ class _UserEditScreenState extends State<UserEditScreen> {
                                   },
                                   icon: const Icon(Icons.close),
                                   style: IconButton.styleFrom(
-                                    backgroundColor: Colors.red.withOpacity(
-                                      0.1,
-                                    ),
+                                    backgroundColor: Colors.red.withValues(alpha: 0.1,),
                                     foregroundColor: Colors.red,
                                   ),
                                 ),
@@ -347,7 +345,7 @@ class _UserEditScreenState extends State<UserEditScreen> {
                                   icon: const Icon(Icons.check),
                                   style: IconButton.styleFrom(
                                     backgroundColor: AppTheme.magicColor
-                                        .withOpacity(0.1),
+                                        .withValues(alpha: 0.1),
                                     foregroundColor: AppTheme.magicColor,
                                   ),
                                 ),
@@ -362,7 +360,7 @@ class _UserEditScreenState extends State<UserEditScreen> {
                               icon: const Icon(Icons.edit),
                               style: IconButton.styleFrom(
                                 backgroundColor: AppTheme.magicColor
-                                    .withOpacity(0.1),
+                                    .withValues(alpha: 0.1),
                                 foregroundColor: AppTheme.magicColor,
                               ),
                             );
@@ -380,14 +378,14 @@ class _UserEditScreenState extends State<UserEditScreen> {
   Widget _buildAccountDetailsCard() {
     return Card(
       elevation: 6,
-      shadowColor: AppTheme.magicColor.withOpacity(0.2),
+      shadowColor: AppTheme.magicColor.withValues(alpha: 0.2),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: AppTheme.magicColor.withOpacity(0.2),
+            color: AppTheme.magicColor.withValues(alpha: 0.2),
             width: 1,
           ),
         ),
@@ -433,7 +431,7 @@ class _UserEditScreenState extends State<UserEditScreen> {
         Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: AppTheme.magicColor.withOpacity(0.1),
+            color: AppTheme.magicColor.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Icon(icon, color: AppTheme.magicColor, size: 20),

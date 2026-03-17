@@ -19,7 +19,7 @@ class Navbar extends StatelessWidget {
       decoration: BoxDecoration(
         boxShadow: [
           BoxShadow(
-            color: AppTheme.magicColor.withOpacity(0.1),
+            color: AppTheme.magicColor.withValues(alpha: 0.1),
             blurRadius: 10,
             spreadRadius: 0,
             offset: const Offset(0, -2),
@@ -32,7 +32,7 @@ class Navbar extends StatelessWidget {
         destinations: items.map((item) => item.destination).toList(),
         elevation: 8,
         backgroundColor: Theme.of(context).colorScheme.surface,
-        indicatorColor: AppTheme.magicColor.withOpacity(0.15),
+        indicatorColor: AppTheme.magicColor.withValues(alpha: 0.15),
         indicatorShape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),

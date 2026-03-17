@@ -92,7 +92,7 @@ class _HomeContent extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [AppTheme.magicColor.withOpacity(0.05), Colors.transparent],
+          colors: [AppTheme.magicColor.withValues(alpha: 0.05), Colors.transparent],
         ),
       ),
       child: SingleChildScrollView(
@@ -116,7 +116,7 @@ class _HomeContent extends StatelessWidget {
   Widget _buildWelcomeCard(BuildContext context, magic_user.User _) {
     return Card(
       elevation: 8,
-      shadowColor: AppTheme.magicColor.withOpacity(0.3),
+      shadowColor: AppTheme.magicColor.withValues(alpha: 0.3),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Container(
         width: double.infinity,
@@ -127,12 +127,12 @@ class _HomeContent extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              AppTheme.magicColor.withOpacity(0.15),
-              AppTheme.magicColor.withOpacity(0.05),
+              AppTheme.magicColor.withValues(alpha: 0.15),
+              AppTheme.magicColor.withValues(alpha: 0.05),
             ],
           ),
           border: Border.all(
-            color: AppTheme.magicColor.withOpacity(0.3),
+            color: AppTheme.magicColor.withValues(alpha: 0.3),
             width: 2,
           ),
         ),
@@ -144,7 +144,7 @@ class _HomeContent extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppTheme.magicColor.withOpacity(0.2),
+                    color: AppTheme.magicColor.withValues(alpha: 0.2),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
@@ -202,7 +202,7 @@ class _HomeContent extends StatelessWidget {
   Widget _buildTipsCard(BuildContext context) {
     return Card(
       elevation: 6,
-      shadowColor: Colors.green.withOpacity(0.3),
+      shadowColor: Colors.green.withValues(alpha: 0.3),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
         width: double.infinity,
@@ -213,11 +213,11 @@ class _HomeContent extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Colors.green.withOpacity(0.1),
-              Colors.green.withOpacity(0.05),
+              Colors.green.withValues(alpha: 0.1),
+              Colors.green.withValues(alpha: 0.05),
             ],
           ),
-          border: Border.all(color: Colors.green.withOpacity(0.2), width: 1.5),
+          border: Border.all(color: Colors.green.withValues(alpha: 0.2), width: 1.5),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -227,7 +227,7 @@ class _HomeContent extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: Colors.green.withOpacity(0.15),
+                    color: Colors.green.withValues(alpha: 0.15),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(

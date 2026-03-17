@@ -22,7 +22,7 @@ class UserImage extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: showBorder
-            ? Border.all(color: AppTheme.magicColor.withOpacity(0.3), width: 3)
+            ? Border.all(color: AppTheme.magicColor.withValues(alpha: 0.3), width: 3)
             : null,
       ),
       child: ClipOval(
@@ -45,8 +45,8 @@ class UserImage extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            AppTheme.magicColor.withOpacity(0.3),
-            AppTheme.magicColor.withOpacity(0.1),
+            AppTheme.magicColor.withValues(alpha: 0.3),
+            AppTheme.magicColor.withValues(alpha: 0.1),
           ],
         ),
       ),
@@ -54,7 +54,7 @@ class UserImage extends StatelessWidget {
         child: Icon(
           Icons.person,
           size: size * 0.5,
-          color: AppTheme.magicColor.withOpacity(0.7),
+          color: AppTheme.magicColor.withValues(alpha: 0.7),
         ),
       ),
     );

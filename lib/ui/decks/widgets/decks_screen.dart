@@ -130,6 +130,7 @@ class _DecksScreenState extends State<DecksScreen> {
     );
 
     if (!confirmed) return;
+    if (!mounted) return;
 
     final viewModel = widget.viewModel;
     MagicDialog.showLoading(context: context, title: 'Deleting deck...');

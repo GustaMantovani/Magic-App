@@ -26,8 +26,8 @@ class ErrorScreen extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              AppTheme.magicColor.withOpacity(0.1),
-              Colors.black.withOpacity(0.9),
+              AppTheme.magicColor.withValues(alpha: 0.1),
+              Colors.black.withValues(alpha: 0.9),
             ],
           ),
         ),
@@ -40,12 +40,12 @@ class ErrorScreen extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.error.withOpacity(0.1),
+                    color: Theme.of(context).colorScheme.error.withValues(alpha: 0.1),
                     shape: BoxShape.circle,
                     border: Border.all(
                       color: Theme.of(
                         context,
-                      ).colorScheme.error.withOpacity(0.3),
+                      ).colorScheme.error.withValues(alpha: 0.3),
                       width: 2,
                     ),
                   ),
@@ -71,12 +71,12 @@ class ErrorScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Theme.of(
                         context,
-                      ).colorScheme.surface.withOpacity(0.5),
+                      ).colorScheme.surface.withValues(alpha: 0.5),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color: Theme.of(
                           context,
-                        ).colorScheme.error.withOpacity(0.3),
+                        ).colorScheme.error.withValues(alpha: 0.3),
                         width: 1,
                       ),
                     ),

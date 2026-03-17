@@ -149,10 +149,10 @@ class _DeckBuildScreenState extends State<DeckBuildScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: AppTheme.magicColor.withOpacity(0.1),
+        color: AppTheme.magicColor.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: AppTheme.magicColor.withOpacity(0.3),
+          color: AppTheme.magicColor.withValues(alpha: 0.3),
           width: 1,
         ),
       ),
@@ -180,10 +180,10 @@ class _DeckBuildScreenState extends State<DeckBuildScreen> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: (isValid ? Colors.green : Colors.orange).withOpacity(0.1),
+        color: (isValid ? Colors.green : Colors.orange).withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
-          color: (isValid ? Colors.green : Colors.orange).withOpacity(0.3),
+          color: (isValid ? Colors.green : Colors.orange).withValues(alpha: 0.3),
           width: 1,
         ),
       ),
@@ -304,7 +304,7 @@ class _DeckBuildScreenState extends State<DeckBuildScreen> {
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.3),
+                          color: Colors.black.withValues(alpha: 0.3),
                           blurRadius: 4,
                         ),
                       ],
@@ -329,13 +329,13 @@ class _DeckBuildScreenState extends State<DeckBuildScreen> {
   Widget _buildCardWidget(Card card) {
     return Material(
       elevation: 8,
-      shadowColor: AppTheme.magicColor.withOpacity(0.3),
+      shadowColor: AppTheme.magicColor.withValues(alpha: 0.3),
       borderRadius: BorderRadius.circular(12),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: AppTheme.magicColor.withOpacity(0.2),
+            color: AppTheme.magicColor.withValues(alpha: 0.2),
             width: 1,
           ),
         ),

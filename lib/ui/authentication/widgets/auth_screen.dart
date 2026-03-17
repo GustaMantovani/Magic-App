@@ -65,15 +65,15 @@ class _AuthScreenState extends State<AuthScreen> {
     final size = mediaQuery.size;
 
     return Scaffold(
-      backgroundColor: Colors.black.withOpacity(0.8),
+      backgroundColor: Colors.black.withValues(alpha: 0.8),
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              AppTheme.magicColor.withOpacity(0.1),
-              Colors.black.withOpacity(0.9),
+              AppTheme.magicColor.withValues(alpha: 0.1),
+              Colors.black.withValues(alpha: 0.9),
             ],
           ),
         ),
@@ -87,7 +87,7 @@ class _AuthScreenState extends State<AuthScreen> {
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color: AppTheme.magicColor.withOpacity(0.3),
+                    color: AppTheme.magicColor.withValues(alpha: 0.3),
                     blurRadius: 20,
                     spreadRadius: 2,
                     offset: const Offset(0, 8),

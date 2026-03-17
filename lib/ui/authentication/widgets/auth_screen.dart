@@ -282,11 +282,13 @@ class _AuthScreenState extends State<AuthScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(
-                    authMode == -1
-                        ? "Don't have an account? "
-                        : "Already have an account? ",
-                    style: Theme.of(context).textTheme.bodyMedium,
+                  Flexible(
+                    child: Text(
+                      authMode == -1
+                          ? "Don't have an account? "
+                          : "Already have an account? ",
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
                   ),
                   TextButton(
                     onPressed: () {

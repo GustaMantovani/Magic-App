@@ -75,7 +75,7 @@ class DeckBuildViewModel extends ChangeNotifier {
     _editingDeck = null;
     _deckName = '';
     _deckCards.clear();
-    _availableCards.clear();
+    _availableCards = [];
     _errorMessage = null;
     _isLoading = false;
   }

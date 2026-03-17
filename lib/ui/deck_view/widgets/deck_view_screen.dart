@@ -23,9 +23,17 @@ class DeckViewScreen extends StatelessWidget {
                   padding: const EdgeInsets.all(16.0),
                   child: Row(
                     children: [
-                      _statChip(context, Icons.layers, '${vm.totalCards} cards'),
+                      _statChip(
+                        context,
+                        Icons.layers,
+                        '${vm.totalCards} cards',
+                      ),
                       const SizedBox(width: 12),
-                      _statChip(context, Icons.auto_awesome, '${vm.uniqueCards} unique'),
+                      _statChip(
+                        context,
+                        Icons.auto_awesome,
+                        '${vm.uniqueCards} unique',
+                      ),
                     ],
                   ),
                 ),
@@ -35,7 +43,11 @@ class DeckViewScreen extends StatelessWidget {
                       ? const Center(child: Text('No cards in this deck'))
                       : ListView(
                           children: vm.cardsByType.entries.map((entry) {
-                            return _buildTypeSection(context, entry.key, entry.value);
+                            return _buildTypeSection(
+                              context,
+                              entry.key,
+                              entry.value,
+                            );
                           }).toList(),
                         ),
                 ),
@@ -72,7 +84,11 @@ class DeckViewScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildTypeSection(BuildContext context, String type, List<DeckCard> cards) {
+  Widget _buildTypeSection(
+    BuildContext context,
+    String type,
+    List<DeckCard> cards,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

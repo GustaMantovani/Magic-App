@@ -37,9 +37,8 @@ void main() async {
     MultiProvider(
       providers: [
         Provider<scryfall.ScryfallApiClient>(
-          create: (context) => scryfall.ScryfallApiClient(
-            httpClient: ScryfallHttpClient(),
-          ),
+          create: (context) =>
+              scryfall.ScryfallApiClient(httpClient: ScryfallHttpClient()),
         ),
         Provider<AuthApiService>(create: (context) => AuthApiService()),
         Provider<FirestoresStorageService>(

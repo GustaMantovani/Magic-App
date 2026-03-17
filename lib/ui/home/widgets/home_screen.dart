@@ -168,16 +168,18 @@ class _HomeContent extends StatelessWidget {
                             ),
                       ),
                       const SizedBox(height: 4),
-                      Text(
-                        FirebaseAuth.instance.currentUser?.displayName ??
-                            'Planeswalker',
-                        style: Theme.of(context).textTheme.headlineSmall
-                            ?.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: AppTheme.magicColor,
-                            ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                      StreamBuilder(
+                        stream: FirebaseAuth.instance.userChanges(),
+                        builder: (context, snapshot) => Text(
+                          snapshot.data?.displayName ?? 'Planeswalker',
+                          style: Theme.of(context).textTheme.headlineSmall
+                              ?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: AppTheme.magicColor,
+                              ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ],
                   ),

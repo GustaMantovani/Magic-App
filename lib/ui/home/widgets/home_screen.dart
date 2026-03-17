@@ -92,7 +92,10 @@ class _HomeContent extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [AppTheme.magicColor.withValues(alpha: 0.05), Colors.transparent],
+          colors: [
+            AppTheme.magicColor.withValues(alpha: 0.05),
+            Colors.transparent,
+          ],
         ),
       ),
       child: SingleChildScrollView(
@@ -217,7 +220,10 @@ class _HomeContent extends StatelessWidget {
               Colors.green.withValues(alpha: 0.05),
             ],
           ),
-          border: Border.all(color: Colors.green.withValues(alpha: 0.2), width: 1.5),
+          border: Border.all(
+            color: Colors.green.withValues(alpha: 0.2),
+            width: 1.5,
+          ),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

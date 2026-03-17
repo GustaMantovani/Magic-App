@@ -183,7 +183,9 @@ class _DeckBuildScreenState extends State<DeckBuildScreen> {
         color: (isValid ? Colors.green : Colors.orange).withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
-          color: (isValid ? Colors.green : Colors.orange).withValues(alpha: 0.3),
+          color: (isValid ? Colors.green : Colors.orange).withValues(
+            alpha: 0.3,
+          ),
           width: 1,
         ),
       ),

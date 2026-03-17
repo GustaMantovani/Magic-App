@@ -22,7 +22,10 @@ class UserImage extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: showBorder
-            ? Border.all(color: AppTheme.magicColor.withValues(alpha: 0.3), width: 3)
+            ? Border.all(
+                color: AppTheme.magicColor.withValues(alpha: 0.3),
+                width: 3,
+              )
             : null,
       ),
       child: ClipOval(

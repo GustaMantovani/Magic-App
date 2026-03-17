@@ -49,10 +49,14 @@ class MagicDialog extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: (iconColor ?? AppTheme.magicColor).withValues(alpha: 0.1),
+                  color: (iconColor ?? AppTheme.magicColor).withValues(
+                    alpha: 0.1,
+                  ),
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: (iconColor ?? AppTheme.magicColor).withValues(alpha: 0.3),
+                    color: (iconColor ?? AppTheme.magicColor).withValues(
+                      alpha: 0.3,
+                    ),
                     width: 2,
                   ),
                 ),

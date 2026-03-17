@@ -104,7 +104,9 @@ class CardDetails extends StatelessWidget {
                               color: AppTheme.magicColor.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(
-                                color: AppTheme.magicColor.withValues(alpha: 0.3),
+                                color: AppTheme.magicColor.withValues(
+                                  alpha: 0.3,
+                                ),
                                 width: 1,
                               ),
                             ),

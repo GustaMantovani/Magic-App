@@ -42,7 +42,10 @@ class _UserEditScreenState extends State<UserEditScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [AppTheme.magicColor.withValues(alpha: 0.05), Colors.transparent],
+            colors: [
+              AppTheme.magicColor.withValues(alpha: 0.05),
+              Colors.transparent,
+            ],
           ),
         ),
         child: SingleChildScrollView(
@@ -335,7 +338,9 @@ class _UserEditScreenState extends State<UserEditScreen> {
                                   },
                                   icon: const Icon(Icons.close),
                                   style: IconButton.styleFrom(
-                                    backgroundColor: Colors.red.withValues(alpha: 0.1,),
+                                    backgroundColor: Colors.red.withValues(
+                                      alpha: 0.1,
+                                    ),
                                     foregroundColor: Colors.red,
                                   ),
                                 ),
@@ -359,8 +364,9 @@ class _UserEditScreenState extends State<UserEditScreen> {
                               },
                               icon: const Icon(Icons.edit),
                               style: IconButton.styleFrom(
-                                backgroundColor: AppTheme.magicColor
-                                    .withValues(alpha: 0.1),
+                                backgroundColor: AppTheme.magicColor.withValues(
+                                  alpha: 0.1,
+                                ),
                                 foregroundColor: AppTheme.magicColor,
                               ),
                             );

@@ -22,7 +22,10 @@ class SideMenu extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [AppTheme.magicColor.withValues(alpha: 0.05), Colors.transparent],
+            colors: [
+              AppTheme.magicColor.withValues(alpha: 0.05),
+              Colors.transparent,
+            ],
           ),
         ),
         child: ListView(

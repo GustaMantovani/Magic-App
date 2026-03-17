@@ -127,7 +127,7 @@ class _UserEditScreenState extends State<UserEditScreen> {
                             : _buildImagePlaceholder(),
                       ),
                     ),
-                    if (viewModel.running)
+                    if (viewModel.runningPhoto)
                       Positioned.fill(
                         child: Container(
                           decoration: BoxDecoration(
@@ -298,7 +298,7 @@ class _UserEditScreenState extends State<UserEditScreen> {
                   const SizedBox(width: 12),
                   Consumer<UserEditViewModel>(
                     builder: (context, viewModel, child) {
-                      if (viewModel.running) {
+                      if (viewModel.runningName) {
                         return Container(
                           width: 56,
                           height: 56,

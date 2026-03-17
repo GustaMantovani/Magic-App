@@ -8,10 +8,11 @@ class UserEditViewModel extends ChangeNotifier {
   UserEditViewModel(this._repository);
 
   Exception? error;
-  bool running = false;
+  bool runningName = false;
+  bool runningPhoto = false;
 
   Future<void> updateUserName(String userName) async {
-    running = true;
+    runningName = true;
     notifyListeners();
 
     final result = await _repository.updateUserName(userName);
@@ -23,13 +24,12 @@ class UserEditViewModel extends ChangeNotifier {
         error = result.error;
     }
 
-    running = false;
-
+    runningName = false;
     notifyListeners();
   }
 
   Future<void> updateUserPhoto(String path) async {
-    running = true;
+    runningPhoto = true;
     notifyListeners();
 
     final result = await _repository.updateUserPhoto(path);
@@ -41,7 +41,7 @@ class UserEditViewModel extends ChangeNotifier {
         error = result.error;
     }
 
-    running = false;
+    runningPhoto = false;
     notifyListeners();
   }
 }
